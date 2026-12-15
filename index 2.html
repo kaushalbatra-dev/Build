@@ -1,0 +1,2543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Build Studio — AI Pods. Buy an outcome, not a headcount.</title>
+<meta name="description" content="Build Studio is Truminds' AI Pod delivery practice. One team, sized to one outcome — engineers, AI agents, and a person approving every real change.">
+<meta name="theme-color" content="#07080b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Build Studio — AI Pods">
+<meta property="og:description" content="Buy an outcome, not a headcount.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════════
+   01 · TOKENS
+   ═══════════════════════════════════════════════════════════ */
+:root{
+  --void:#07080b;
+  --void-2:#0c0d11;
+  --panel:#101219;
+  --ground:#eff0f3;
+  --ground-2:#e6e8ed;
+  --paper:#ffffff;
+  --ink:#09090b;
+  --mute:#6b6b74;
+  --faint:#9c9ca6;
+  --line:rgba(9,9,11,.1);
+  --line-2:rgba(9,9,11,.2);
+  --wline:rgba(255,255,255,.09);
+  --wline-2:rgba(255,255,255,.19);
+  --accent:#344da1;
+  --accent-2:#5e78d8;
+  --coral:#f25a4c;
+  --go:#34c17f;
+  --pink:#c2486e;
+  --grad:linear-gradient(90deg,#344da1 0%,#c2486e 55%,#f25a4c 100%);
+  --grad-d:linear-gradient(120deg,#5e78d8 0%,#c2486e 52%,#f25a4c 100%);
+  --font:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --pad:clamp(18px,3.4vw,54px);
+  --gut:clamp(12px,1.25vw,18px);
+  --maxw:1500px;
+  --sec:clamp(88px,11.5vw,200px);
+  --nav-h:66px;
+  --r:clamp(18px,2.1vw,30px);
+  --r-s:14px;
+  --e:cubic-bezier(.19,1,.22,1);
+  --e2:cubic-bezier(.65,0,.35,1);
+  --spring:cubic-bezier(.34,1.56,.44,1);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   02 · BASE
+   ═══════════════════════════════════════════════════════════ */
+*{box-sizing:border-box}
+html{background:var(--void);scroll-behavior:smooth;-webkit-text-size-adjust:100%;
+  scroll-snap-type:y proximity}
+main>section,header.hero,footer.foot{scroll-snap-align:start;scroll-snap-stop:normal}
+/* every section fills the viewport, so nothing ever lands half-shown */
+main>section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+  padding-block:clamp(56px,7vw,110px)}
+main>section>.wrap{width:100%}
+main>section/* the chooser carries the most rows of anything on the page */
+main>section#configure{padding-block:clamp(26px,2.4vw,40px)}
+/* two rows of tags do not need a whole screen of their own */
+main>section#reach{min-height:auto;padding-block:clamp(56px,6.5vw,96px)}
+@media(max-width:860px){main>section{min-height:auto}html{scroll-snap-type:none}}
+html.lock,body.lock{overflow:hidden}
+body{margin:0;background:var(--void);color:#fff;font-family:var(--font);
+  font-size:17px;line-height:1.55;font-weight:400;overflow-x:clip;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0}
+h1,h2,h3,h4,p,figure,dl,dd{margin:0}
+img,svg,canvas{display:block;max-width:100%}
+::selection{background:var(--coral);color:#fff}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:fixed;top:10px;left:10px;z-index:600;padding:12px 20px;border-radius:999px;
+  background:#fff;color:var(--ink);font-size:14px;font-weight:600;
+  transform:translateY(-200%);transition:transform .3s var(--e)}
+.skip:focus{transform:none}
+:focus-visible{outline:2px solid var(--accent-2);outline-offset:4px;border-radius:4px}
+.navl a:focus-visible,.btn:focus-visible,.nav__cta:focus-visible,
+.sheet a:focus-visible,.kc__go:focus-visible{border-radius:999px}
+.burger:focus-visible{border-radius:50%}
+section[id],header[id]{scroll-margin-top:calc(var(--nav-h) + 24px)}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
+
+/* ═══════════════════════════════════════════════════════════
+   03 · GLOBAL CHROME
+   ═══════════════════════════════════════════════════════════ */
+.grain{position:fixed;inset:-120px;z-index:420;pointer-events:none;opacity:.05;
+  mix-blend-mode:overlay;will-change:transform;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.prog{position:fixed;top:0;left:0;height:2px;width:100%;z-index:430;pointer-events:none;
+  transform-origin:0 50%;transform:scaleX(0);background:var(--grad);
+  box-shadow:0 0 16px rgba(242,90,76,.55)}
+
+/* ── cursor ── */
+.cur{position:fixed;top:0;left:0;z-index:440;pointer-events:none;border-radius:999px;
+  width:40px;height:40px;margin:-20px 0 0 -20px;border:1.4px solid rgba(255,255,255,.85);
+  mix-blend-mode:difference;will-change:transform;
+  display:grid;place-items:center;opacity:0;
+  transition:width .38s var(--e),height .38s var(--e),margin .38s var(--e),
+             border-color .3s,background .3s,opacity .3s}
+.cur span{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#fff;
+  opacity:0;transform:scale(.6);transition:opacity .28s var(--e),transform .28s var(--e);
+  white-space:nowrap;font-weight:600}
+.cur.ready{opacity:1}
+.cur.lg{width:84px;height:84px;margin:-42px 0 0 -42px;border-color:rgba(255,255,255,.4)}
+.cur.lbl{width:92px;height:92px;margin:-46px 0 0 -46px;background:rgba(255,255,255,.9);
+  border-color:transparent;mix-blend-mode:normal}
+.cur.lbl span{opacity:1;transform:none;color:var(--ink)}
+.cur-d{position:fixed;top:0;left:0;z-index:441;pointer-events:none;border-radius:50%;
+  width:5px;height:5px;margin:-2.5px 0 0 -2.5px;background:#fff;
+  mix-blend-mode:difference;will-change:transform;opacity:0;transition:opacity .3s}
+.cur-d.ready{opacity:1}
+@media(hover:none),(pointer:coarse),(max-width:900px){.cur,.cur-d{display:none!important}}
+
+/* ── 3D card ring: loader that becomes the hero carousel ── */
+/* ── curtain ── */
+.pre{position:fixed;inset:0;z-index:500;background:var(--void);
+  display:grid;place-items:center;overflow:hidden;will-change:transform}
+.pre__in{position:relative;text-align:center;padding:0 var(--pad)}
+.pre__w{display:flex;justify-content:center}
+.pre__w i{font-style:normal;display:block;overflow:hidden}
+.pre__w i>b{display:block;font-weight:400;transform:translateY(112%);
+  transition:transform .95s var(--e)}
+.pre.go .pre__w i>b{transform:none}
+.pre__w .bsm{width:clamp(200px,44vw,440px);height:auto}
+.pre__bar{margin:28px auto 0;width:min(240px,50vw);height:2px;border-radius:2px;
+  background:rgba(255,255,255,.12);overflow:hidden}
+.pre__bar i{display:block;height:100%;width:0;background:var(--grad-d)}
+.pre__n{margin-top:13px;font-size:10.5px;letter-spacing:.24em;color:rgba(255,255,255,.38);
+  font-variant-numeric:tabular-nums}
+
+/* ═══════════════════════════════════════════════════════════
+   04 · TYPE
+   ═══════════════════════════════════════════════════════════ */
+/* Display type runs LIGHT — weight 400 at these sizes reads editorial,
+   not shouty. UI type (nav, buttons, cards) keeps its weight. */
+.display{font-weight:400;letter-spacing:-.045em;line-height:.88;
+  font-size:clamp(2.9rem,10.4vw,9.6rem)}
+.d2{font-weight:400;letter-spacing:-.042em;line-height:.94;
+  font-size:clamp(2.1rem,6.1vw,5.4rem)}
+.d3{font-weight:400;letter-spacing:-.035em;line-height:1.04;
+  font-size:clamp(1.5rem,3.2vw,2.7rem)}
+.dot{background:var(--grad-d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.idx{font-size:11.5px;letter-spacing:.06em;color:var(--faint);font-variant-numeric:tabular-nums}
+.eyebrow{display:inline-flex;align-items:center;font-size:10.5px;letter-spacing:.21em;
+  text-transform:uppercase;color:rgba(255,255,255,.52);font-weight:500}
+/* the lede fills its column — a 38ch measure stopped it short of the edge */
+.lede{font-size:clamp(14.5px,1.05vw,16.5px);line-height:1.62}
+
+/* same two columns as the statement block above, so every lede starts
+   exactly where the cards there start */
+.shead{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);
+  gap:clamp(24px,5vw,80px);align-items:center;
+  margin-bottom:clamp(22px,2.8vw,40px)}
+@media(max-width:940px){.shead{grid-template-columns:1fr;gap:12px}}
+
+/* split text */
+.sp-l{display:block;overflow:hidden}
+.sp-l>span{display:inline-block;will-change:transform}
+.sp-w{display:inline-block;overflow:hidden;vertical-align:top}
+.sp-w>span{display:inline-block;transform:translateY(105%);will-change:transform;
+  transition:transform .95s var(--e)}
+.sp-on .sp-w>span{transform:none}
+
+/* zones */
+/* --faint measures 2.39:1 on the light ground, so small text there steps up */
+.zone-l .idx,.zone-l .eyebrow,
+.zone-l .krow__n,.zone-l .krow__d,
+.zone-l .case__bar i,.zone-l .case__n div span{color:var(--mute)}
+.zone-l{background:var(--ground);color:var(--ink);position:relative;z-index:2}
+.zone-l .lede{color:var(--mute)}
+.zone-l .eyebrow{color:var(--faint)}
+.zone-l .dot{background:var(--grad);-webkit-background-clip:text;background-clip:text}
+.zone-d{background:var(--void);color:#fff;position:relative;z-index:2}
+.zone-d .lede{color:rgba(255,255,255,.52)}
+.seam{height:clamp(80px,10vw,170px);position:relative;z-index:2}
+.seam--dl{background:linear-gradient(180deg,var(--void) 0%,#15171d 28%,#6e727c 72%,var(--ground) 100%)}
+.seam--ld{background:linear-gradient(180deg,var(--ground) 0%,#6e727c 28%,#15171d 72%,var(--void) 100%)}
+
+/* ═══════════════════════════════════════════════════════════
+   05 · BUTTONS
+   ═══════════════════════════════════════════════════════════ */
+/* the ring angle has to be a registered property or it cannot animate */
+@property --bring{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes bring{to{--bring:360deg}}
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;
+  padding:12px 21px;border-radius:999px;font-size:13.5px;font-weight:600;letter-spacing:-.01em;
+  cursor:pointer;isolation:isolate;
+  background:none;color:#fff;transition:color .4s var(--e)}
+.btn::before{content:"";position:absolute;inset:0;z-index:1;border-radius:999px;
+  background:conic-gradient(from var(--bring),
+    rgba(255,255,255,.5)   0deg,
+    rgba(255,255,255,.5) 110deg,
+    #344da1               150deg,
+    #5e78d8               188deg,
+    #c2486e               226deg,
+    #f25a4c               264deg,
+    rgba(255,255,255,.5) 302deg,
+    rgba(255,255,255,.5) 360deg);
+  /* mask out the middle so this is a ring, not a filled pill — without
+     this the outline variant floods with gradient */
+  padding:2px;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+          mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  animation:bring 4.5s linear infinite}
+.btn::after{content:"";position:absolute;inset:0;z-index:0;border-radius:999px;
+  background:#0b0c11;transition:background .4s var(--e)}
+.btn>*{position:relative;z-index:2}
+.btn:hover::after,.btn:focus-visible::after{background:#16181f}
+.btn:hover,.btn:focus-visible{color:#fff}
+.btn__t{display:block;overflow:hidden;height:1.32em}
+.btn__t s{display:block;text-decoration:none;transition:transform .5s var(--e)}
+.btn:hover .btn__t s,.btn:focus-visible .btn__t s{transform:translateY(-100%)}
+.btn__ar{display:grid;place-items:center;width:21px;height:21px;border-radius:50%;flex:none;
+  background:rgba(255,255,255,.14);transition:transform .55s var(--spring),background .4s}
+.btn:hover .btn__ar,.btn:focus-visible .btn__ar{transform:translateX(3px) rotate(45deg);
+  background:rgba(255,255,255,.26)}
+.btn__ar svg{width:10px;height:10px}
+
+/* ═══════════════════════════════════════════════════════════
+   06 · NAV
+   ═══════════════════════════════════════════════════════════ */
+.nav{position:fixed;inset:0 0 auto 0;z-index:300;will-change:transform;
+  transition:transform .55s var(--e)}
+.nav.hide{transform:translate3d(0,-150%,0)}
+.nav__in{max-width:var(--maxw);margin:0 auto;padding:12px var(--pad);height:var(--nav-h);
+  display:flex;align-items:center;gap:12px}
+.bsm{display:block;width:auto;height:100%}
+.logo{display:flex;align-items:center;height:20px}
+.logo .bsm{height:20px;width:125.7px}
+.navl{position:relative;display:flex;gap:2px;margin-left:auto;padding:5px;border-radius:999px;
+  background:rgba(255,255,255,.055);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);
+  -webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4)}
+.navl a{position:relative;z-index:1;padding:8px 16px;border-radius:999px;font-size:13px;
+  font-weight:500;color:rgba(255,255,255,.58);transition:color .3s}
+.navl a:hover,.navl a[aria-current]{color:#fff}
+.pip{position:absolute;top:5px;bottom:5px;left:0;border-radius:999px;
+  background:rgba(255,255,255,.1);opacity:0;will-change:transform,width;
+  transition:transform .5s var(--e),width .5s var(--e),opacity .3s}
+.burger{display:none;margin-left:auto;width:46px;height:46px;border-radius:50%;cursor:pointer;
+  background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px var(--wline);position:relative}
+.burger i{position:absolute;left:15px;width:16px;height:1.6px;background:#fff;border-radius:2px;
+  transition:transform .4s var(--e)}
+.burger i:nth-child(1){top:20px}.burger i:nth-child(2){top:25px}
+.burger.on i:nth-child(1){transform:translateY(2.5px) rotate(45deg)}
+.burger.on i:nth-child(2){transform:translateY(-2.5px) rotate(-45deg)}
+.sheet{position:fixed;inset:0;z-index:290;background:var(--void);padding:0 var(--pad);
+  display:flex;flex-direction:column;justify-content:center;gap:2px;
+  clip-path:inset(0 0 100% 0);transition:clip-path .75s var(--e);visibility:hidden}
+.sheet.on{clip-path:inset(0 0 0 0);visibility:visible}
+.sheet a{display:block;overflow:hidden;font-size:clamp(2rem,10.5vw,3.6rem);
+  font-weight:400;letter-spacing:-.04em;padding:5px 0}
+.sheet a>span{display:block;transform:translateY(110%);transition:transform .7s var(--e)}
+.sheet.on a>span{transform:none}
+/* over a light section the nav inverts, or the logo is white on white */
+body.on-light .logo{color:var(--ink)}
+body.on-light .navl{background:rgba(9,9,11,.05);
+  box-shadow:inset 0 0 0 1px rgba(9,9,11,.1)}
+body.on-light .navl a{color:rgba(9,9,11,.52)}
+body.on-light .navl a:hover,body.on-light .navl a[aria-current]{color:var(--ink)}
+body.on-light .pip{background:rgba(9,9,11,.07)}
+body.on-light .burger{background:rgba(9,9,11,.05);
+  box-shadow:inset 0 0 0 1px rgba(9,9,11,.12)}
+body.on-light .burger i{background:var(--ink)}
+.logo,.navl,.navl a,.pip,.burger,.burger i,.nav__cta{
+  transition:color .35s var(--e),background .35s var(--e),box-shadow .35s var(--e)}
+@media(max-width:1080px){.navl,.nav__cta{display:none}.burger{display:block}}
+
+/* ═══════════════════════════════════════════════════════════
+   07 · HERO
+   ═══════════════════════════════════════════════════════════ */
+/* Two explicit rows: the ring lives in row 1, the words in row 2.
+   They are siblings in a grid, so overlap is impossible by construction. */
+.hero{position:relative;min-height:100vh;overflow:hidden;
+  display:grid;grid-template-rows:minmax(0,1fr) auto;
+  padding:calc(var(--nav-h) + 20px) 0 0}
+#gl{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero__mesh{position:absolute;inset:0;z-index:0;display:none}
+.hero__lines{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.55;
+  background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+  background-size:96px 96px;
+  -webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 46%,#000 2%,transparent 76%);
+          mask-image:radial-gradient(ellipse 80% 70% at 50% 46%,#000 2%,transparent 76%)}
+.hero__vig{position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(7,8,11,.96) 0%,rgba(7,8,11,.55) 8%,transparent 22%),
+    linear-gradient(0deg,rgba(7,8,11,.97) 0%,rgba(7,8,11,.8) 30%,rgba(7,8,11,.18) 50%,transparent 62%),
+    radial-gradient(ellipse 125% 95% at 50% 36%,transparent 26%,rgba(7,8,11,.74) 100%)}
+.hero__in{position:relative;z-index:4;grid-row:1;align-self:center;
+  max-width:1100px;margin:0 auto;width:100%;padding:0 var(--pad);text-align:center;
+  display:flex;flex-direction:column;align-items:center;
+  will-change:transform,opacity;pointer-events:none}
+.hero__in a,.hero__in .cap,.hero__in button{pointer-events:auto}
+.hero__lead{margin-top:clamp(6px,1vw,14px);font-weight:400;letter-spacing:-.035em;
+  line-height:1.05;font-size:clamp(1.4rem,3.2vw,2.8rem);color:rgba(255,255,255,.38)}
+.hero h1{margin-top:clamp(14px,1.8vw,24px)}
+.hero h1 .sp-l>span{transform:translate3d(0,108%,0) rotate(5deg);
+  transition:transform 1.15s var(--e)}
+.hero.go h1 .sp-l>span{transform:none}
+.hero h1 .sp-l:nth-child(2)>span{transition-delay:.1s}
+.fade{opacity:0;transform:translate3d(0,22px,0);
+  transition:opacity .95s var(--e),transform .95s var(--e)}
+.hero.go .fade{opacity:1;transform:none}
+.hero.go .fade.f1{transition-delay:.42s}
+.hero.go .fade.f2{transition-delay:.56s}
+.hero__sub{margin-top:clamp(18px,2.2vw,28px);max-width:78ch;margin-inline:auto;
+  font-size:clamp(15.5px,1.15vw,19px);color:rgba(255,255,255,.6)}
+.hero__row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;
+  gap:clamp(12px,1.6vw,20px);margin-top:clamp(26px,3.2vw,46px)}
+
+.cap__bar i{display:block;height:100%;width:0;background:var(--grad-d);
+  transition:width 1.8s var(--e) 1.1s}
+@supports (height:100svh){@media(max-width:940px){
+  .hero{min-height:100svh}}}
+
+/* ═══════════════════════════════════════════════════════════
+   08 · TICKER
+   ═══════════════════════════════════════════════════════════ */
+.tick{position:relative;grid-row:2;z-index:4;border-top:1px solid var(--wline);
+  overflow:hidden;padding:18px 0;cursor:grab;
+  background:linear-gradient(0deg,rgba(7,8,11,.92),rgba(7,8,11,.45))}
+.tick.drag{cursor:grabbing}
+.tick__t{display:flex;width:max-content;will-change:transform}
+.tick__t span{display:flex;align-items:center;gap:52px;padding-right:52px;white-space:nowrap;
+  font-size:clamp(14px,1.5vw,20px);font-weight:600;letter-spacing:-.03em;
+  color:rgba(255,255,255,.4)}
+.tick__t span::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--coral);
+  opacity:.75;flex:none}
+
+
+
+/* ═══════════════════════════════════════════════════════════
+   10 · STATEMENT
+   ═══════════════════════════════════════════════════════════ */
+.morph{position:relative;overflow:hidden;background:var(--void)}
+.morph::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(95deg,rgba(7,8,11,.9) 0%,rgba(7,8,11,.6) 34%,
+                             rgba(7,8,11,.14) 58%,transparent 76%)}
+#morphC{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.morph__in{position:relative;z-index:2;display:grid;
+  grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);
+  gap:clamp(24px,5vw,80px);align-items:center;
+  padding-top:clamp(50px,7vw,110px);padding-bottom:clamp(50px,7vw,110px)}
+@media(max-width:1000px){.morph__in{grid-template-columns:1fr;gap:34px}}
+.morph__r{display:grid;gap:14px;justify-items:start}
+.mstat{position:relative;padding:18px 22px;border-radius:var(--r-s);width:100%;
+  background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),
+    0 24px 50px -30px rgba(0,0,0,.8);
+  -webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3)}
+.mstat__k{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+  font-weight:600;color:rgba(255,255,255,.55)}
+.mstat b{display:block;margin-top:10px;font-weight:400;letter-spacing:-.04em;line-height:1.02;
+  font-size:clamp(1.9rem,3.6vw,2.9rem);color:#fff}
+.mstat__d{display:block;margin-top:11px;font-size:13px;line-height:1.5;
+  color:rgba(255,255,255,.62);max-width:30ch}
+.mstat--b .mstat__k{color:var(--accent-2)}
+.mstat--b b{background:var(--grad-d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mstat--b{box-shadow:inset 0 0 0 1px rgba(94,120,216,.4),0 24px 50px -30px rgba(0,0,0,.8)}
+.mdiv{display:flex;align-items:center;padding-left:4px;
+  font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;
+  color:rgba(255,255,255,.4)}
+.stmt{padding:0}
+.stmt p{font-weight:400;letter-spacing:-.035em;line-height:1.1;max-width:15ch;
+  font-size:clamp(1.9rem,5.6vw,4.8rem)}
+.stmt p em{font-style:normal;background:var(--grad-d);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.stmt__tag{display:flex;align-items:center;gap:16px;margin-top:clamp(30px,4vw,56px)}
+.stmt__tag i{width:44px;height:2px;background:var(--grad)}
+.stmt__tag span{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+
+/* ═══════════════════════════════════════════════════════════
+   11 · SHIFT
+   ═══════════════════════════════════════════════════════════ */
+.shift--unused{display:grid;grid-template-columns:1fr 1fr;gap:var(--gut);
+  margin-top:clamp(32px,4.4vw,62px);perspective:1500px}
+@media(max-width:940px){.shift{grid-template-columns:1fr}}
+.sc{position:relative;overflow:hidden;border-radius:var(--r);
+  padding:clamp(24px,3vw,48px);background:rgba(255,255,255,.032);
+  box-shadow:inset 0 0 0 1px var(--wline);will-change:transform;
+  transform-style:preserve-3d;transition:background .45s var(--e),box-shadow .45s var(--e)}
+.sc::after{content:"";position:absolute;inset:0;opacity:0;pointer-events:none;
+  transition:opacity .45s;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.07),transparent 65%)}
+.sc:hover::after{opacity:1}
+.sc:hover{box-shadow:inset 0 0 0 1px var(--wline-2)}
+.sc--hi{background:linear-gradient(152deg,rgba(52,77,161,.3),rgba(242,90,76,.07) 72%);
+  box-shadow:inset 0 0 0 1px rgba(94,120,216,.42)}
+.sc--hi:hover{box-shadow:inset 0 0 0 1px rgba(94,120,216,.75)}
+.sc__k{font-size:10.5px;letter-spacing:.21em;text-transform:uppercase;font-weight:600;
+  color:rgba(255,255,255,.42)}
+.sc--hi .sc__k{color:var(--accent-2)}
+.sc__q{margin-top:18px;font-size:clamp(1.1rem,2vw,1.85rem);font-weight:400;
+  letter-spacing:-.03em;line-height:1.22}
+.sc__rows{margin-top:clamp(22px,3vw,38px)}
+.sc__row{display:flex;justify-content:space-between;gap:16px;align-items:baseline;
+  padding:14px 0;border-top:1px solid var(--wline)}
+.sc__row dt{font-size:12.5px;color:rgba(255,255,255,.42)}
+.sc__row dd{font-size:14.5px;text-align:right;font-weight:500}
+
+/* ── the shift: a diagram, not a table ── */
+.sw{display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(14px,2.4vw,34px);
+  align-items:center}
+@media(max-width:940px){.sw{grid-template-columns:1fr;gap:18px}}
+.sw__c{margin:0;border-radius:var(--r);padding:clamp(18px,2.2vw,28px);
+  background:rgba(255,255,255,.028);box-shadow:inset 0 0 0 1px var(--wline)}
+.sw__c--b{background:linear-gradient(158deg,rgba(52,77,161,.26),rgba(242,90,76,.07) 74%);
+  box-shadow:inset 0 0 0 1px rgba(94,120,216,.4)}
+.sw__h{display:flex;flex-direction:column;gap:7px;margin-bottom:6px}
+.sw__k{font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;
+  color:rgba(255,255,255,.4)}
+.sw__k--b{color:var(--accent-2)}
+.sw__h b{font-size:clamp(1.1rem,1.9vw,1.6rem);font-weight:400;letter-spacing:-.03em}
+.sw__c svg{width:100%;height:auto;overflow:visible}
+.sw__ln,.sw__ln path{fill:none;stroke:rgba(255,255,255,.18);stroke-width:1.5}
+.sw__box{fill:rgba(255,255,255,.07);stroke:rgba(255,255,255,.28);stroke-width:1.5}
+.sw__pod{fill:rgba(94,120,216,.1);stroke:rgba(94,120,216,.55);stroke-width:1.5}
+.sw__t{font-size:17px;font-weight:500;fill:#fff;letter-spacing:-.02em}
+.sw__pk{font-size:11px;font-weight:700;letter-spacing:.18em;fill:var(--accent-2)}
+.sw__cap{font-size:14px;fill:rgba(255,255,255,.56)}
+.sw__ln--d path{stroke-dasharray:4 5;opacity:.6}
+.sw__out{fill:none;stroke:rgba(255,255,255,.3);stroke-width:1.5;stroke-dasharray:5 5}
+.sw__ic{fill:rgba(255,255,255,.88)}
+.sw__ic--ai{fill:#3ddc97}
+.sw__nl{font-size:9px;letter-spacing:0;fill:rgba(255,255,255,.62)}
+.sw__nl--ai{fill:rgba(61,220,151,.95);font-weight:600}
+.sw__mid{display:flex;flex-direction:column;align-items:center;gap:10px;
+  font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint)}
+.sw__mid i{display:none}
+@media(max-width:940px){.sw__mid{flex-direction:row}.sw__mid i{width:40px;height:1px}}
+
+
+/* ── the pod: an annotated schematic — callouts around the diagram ── */
+.podgrid{display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto auto;
+  gap:clamp(18px,2.4vw,34px) clamp(18px,2.6vw,40px)}
+.podviz{grid-column:1 / -1;grid-row:1;justify-self:center;
+  width:min(100%,clamp(400px,52vw,720px));background:none;padding:0;
+  margin-bottom:clamp(-70px,-4.5vw,-18px)}
+
+.pc{position:relative;cursor:default}
+.pc--a{grid-column:1;grid-row:2}
+.pc--b{grid-column:2;grid-row:2}
+.pc--c{grid-column:3;grid-row:2}
+.pc--d{grid-column:4;grid-row:2}
+.pc--l,.pc--r{text-align:left;padding:0}
+/* the leader lines pointed sideways at a diagram that is now above */
+.pc::after,.pc::before{display:none}
+.pc__n{font-size:11px;letter-spacing:.1em;font-weight:700;
+  background:var(--grad-d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pc p{margin-top:8px;font-size:clamp(.92rem,1.1vw,1.08rem);line-height:1.34;
+  letter-spacing:-.022em;color:rgba(255,255,255,.82);transition:color .35s var(--e)}
+.pc:hover p{color:#fff}
+/* leader line + node, pointing at the diagram */
+.pc::after{content:"";position:absolute;top:calc(50% - .5px);width:30px;height:1px;
+  transition:opacity .35s var(--e);opacity:.55}
+.pc--l::after{right:7px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5))}
+.pc--r::after{left:7px;background:linear-gradient(270deg,transparent,rgba(255,255,255,.5))}
+.pc::before{content:"";position:absolute;top:calc(50% - 3.5px);width:7px;height:7px;
+  border-radius:50%;background:var(--grad-d);opacity:.45;
+  transition:opacity .35s var(--e),transform .35s var(--spring)}
+.pc--l::before{right:0}
+.pc--r::before{left:0}
+.pc:hover::before{opacity:1;transform:scale(1.5)}
+.pc:hover::after{opacity:1}
+
+/* the diagram itself — these rules were lost when the configurator
+   block was replaced; without them the SVG text falls back to black */
+.viz{position:relative;aspect-ratio:600/420;margin-top:4px}
+.viz svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.vnode{cursor:pointer}
+.vlbl{font-size:10.5px;font-weight:600;letter-spacing:.01em;fill:rgba(255,255,255,.85);
+  pointer-events:none;
+  /* knock the connector lines out from behind each label */
+  paint-order:stroke;stroke:var(--void);stroke-width:3.5px;stroke-linejoin:round}
+.vlbl.ai{fill:#6fe7b4;font-weight:600}
+.vfte{font-size:9px;letter-spacing:.04em;fill:rgba(255,255,255,.5);pointer-events:none;
+  paint-order:stroke;stroke:var(--void);stroke-width:3.5px;stroke-linejoin:round}
+.vfte.ai{fill:rgba(111,231,180,.85)}
+.vhub-t{font-size:14px;font-weight:600;letter-spacing:-.03em;fill:#fff;pointer-events:none}
+.vhub-s{font-size:8.5px;font-weight:600;letter-spacing:.14em;fill:rgba(255,255,255,.72);
+  pointer-events:none}
+
+/* the diagram answers the callout */
+.vnode{transition:opacity .35s var(--e)}
+#vHub{transition:opacity .35s var(--e)}
+.viz.hl #vHub{opacity:.3}
+.viz.hl-core #vHub{opacity:1}
+
+@media(max-width:1060px){
+  /* two-up: four full-width rows wasted most of a phone screen */
+  .podgrid{grid-template-columns:1fr 1fr;grid-template-rows:auto;
+    gap:clamp(18px,4vw,26px) clamp(14px,4vw,24px)}
+  .podviz{grid-column:1 / -1;grid-row:1;margin-bottom:4px}
+  .pc--a,.pc--b,.pc--c,.pc--d{grid-column:auto;grid-row:auto}
+  .pc--l,.pc--r{text-align:left;padding:0 0 0 17px}
+  .pc::after{display:none}
+  .pc--l::before,.pc--r::before{left:0;right:auto;top:.42em;width:6px;height:6px}
+  .pc p{margin-top:6px;font-size:clamp(.88rem,3.4vw,1rem);line-height:1.32}
+  
+  .pc__n{font-size:10px}
+}
+@media(max-width:430px){
+  .podgrid{gap:16px 12px}
+  .pc p{font-size:.85rem}
+}
+
+/* ═══════════════════════════════════════════════════════════
+   12 · THE CHOOSER — the pod on the left, the five on the right
+   ═══════════════════════════════════════════════════════════ */
+.chooser{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+  gap:clamp(16px,1.9vw,30px);align-items:stretch}
+@media(max-width:1020px){.chooser{grid-template-columns:1fr;gap:26px}}
+
+/* left: the answer */
+.ch__panel{display:flex;flex-direction:column;height:100%;
+  border-radius:var(--r);padding:clamp(18px,1.7vw,24px);color:#fff;overflow:hidden;
+  background:linear-gradient(152deg,#1b1a3a 0%,#241c3c 42%,#2b1c33 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.ch__kicker{margin:0;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;
+  font-weight:700;background:var(--grad-d);-webkit-background-clip:text;
+  background-clip:text;color:transparent}
+.ch__q{margin:5px 0 0;font-size:clamp(1.15rem,1.5vw,1.4rem);font-weight:400;
+  letter-spacing:-.038em;line-height:1.16;color:#fff;
+  }
+.ch__short{margin:6px 0 0;font-size:12.5px;line-height:1.38;color:rgba(255,255,255,.6)}
+/* the panel's entry, replayed on every change — cheaper and more reliable
+   than fading out on a timer and writing the new kit in afterwards */
+@keyframes chIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.ch__panel .ch__kicker{animation:chIn .34s var(--e) both}
+.ch__panel .ch__q{animation:chIn .34s .03s var(--e) both}
+.ch__panel .ch__short{animation:chIn .34s .06s var(--e) both}
+.ch__panel .ch__dels{animation:chIn .34s .15s var(--e) both}
+.seat{display:grid;grid-template-columns:minmax(0,1fr) 14px minmax(0,1fr);
+  align-items:center;gap:0 10px;padding:7px 0;border-top:1px solid var(--wline)}
+.seat span{font-size:13px;color:#fff;letter-spacing:-.012em}
+.seat i{font-style:normal;font-size:13px;letter-spacing:-.012em;color:#7fe3b4}
+.seat::before{content:"+";grid-column:2;grid-row:1;justify-self:center;
+  font-size:12px;color:rgba(255,255,255,.3)}
+.seat--h{border-top:0;padding-top:0}
+.seat--h span,.seat--h i{font-size:9.5px;letter-spacing:.17em;text-transform:uppercase;
+  font-weight:600;color:rgba(255,255,255,.42)}
+.seat--h::before{content:""}
+.ch__dels{margin-top:clamp(11px,1.3vw,15px);margin-bottom:clamp(10px,1.2vw,14px);
+  padding-top:clamp(10px,1.1vw,13px);border-top:1px solid var(--wline)}
+.ch__lib{margin:0 0 clamp(11px,1.3vw,16px);padding-top:clamp(10px,1.1vw,13px);
+  border-top:1px solid var(--wline);font-size:11.5px;line-height:1.42;
+  color:rgba(255,255,255,.45)}
+.ch__lib b{display:block;font-weight:600;font-size:9.5px;letter-spacing:.17em;
+  text-transform:uppercase;color:#6fe7b4;margin-bottom:5px}
+.ch__panel .ch__lib{animation:chIn .34s .18s var(--e) both}
+h4.sr-only,.ch__dels h4{font-size:9.5px;letter-spacing:.17em;text-transform:uppercase;
+  font-weight:600;color:rgba(255,255,255,.42);margin:0 0 9px}
+.ch__dels ul{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.ch__dels li{position:relative;padding-left:13px;font-size:12px;line-height:1.38;
+  color:rgba(255,255,255,.72)}
+.ch__dels li::before{content:"";position:absolute;left:0;top:.52em;width:5px;height:1px;
+  background:rgba(255,255,255,.4)}
+@media(max-width:520px){.seat{grid-template-columns:1fr;gap:2px}.seat::before{display:none}}
+.ch__cta{margin-top:auto;align-self:flex-start}
+
+/* right: the five pods */
+.ch__list{display:grid;gap:3px;grid-auto-rows:1fr;align-content:stretch}
+.ch__o{position:relative;overflow:hidden;display:grid;
+  grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;
+  width:100%;text-align:left;border:0;cursor:pointer;border-radius:var(--r-s);
+  padding:clamp(8px,.85vw,11px) clamp(12px,1.2vw,16px);
+  background:rgba(9,9,11,.035);color:var(--ink)}
+.ch__o{transition:background .18s linear,color .18s linear}
+.ch__o:hover{background:rgba(9,9,11,.08)}
+.ch__o[aria-selected="true"]{background:linear-gradient(120deg,#1b1a3a,#2b1c33);color:#fff}
+/* one compact row per pod, so all five and the custom card fit a screen */
+.ch__o{grid-template-columns:22px minmax(0,1fr) auto;gap:0 12px;align-items:baseline}
+.ch__o u{text-decoration:none;font-size:10px;letter-spacing:.06em;font-weight:700;
+  font-variant-numeric:tabular-nums;color:var(--faint)}
+.ch__o b{min-width:0;font-size:clamp(13px,1.05vw,14.5px);font-weight:500;
+  letter-spacing:-.025em;line-height:1.25}
+.ch__o s{display:none}
+.ch__o em{justify-self:end}
+.ch__o[aria-selected="true"] u{color:rgba(255,255,255,.5)}
+/* five pods, so each row can carry its one-liner */
+.ch__o{grid-template-columns:24px minmax(0,1fr) auto;align-items:center;
+  padding:clamp(10px,1vw,13px) clamp(12px,1.2vw,16px)}
+.ch__o b{font-size:clamp(13px,1.05vw,14.5px);line-height:1.22}
+.ch__o s{grid-column:2;text-decoration:none;display:block;margin-top:2px;
+  font-size:11px;line-height:1.32;color:var(--faint)}
+.ch__o u{align-self:start;margin-top:2px}
+.ch__o em{align-self:center}
+.ch__o em{font-style:normal;font-size:11px;font-weight:600;white-space:nowrap;
+  font-variant-numeric:tabular-nums;color:var(--mute);transition:color .3s var(--e)}
+.ch__o[aria-selected="true"] em{color:var(--accent-2)}
+.ch__o::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--grad);transform:scaleY(0);transition:transform .4s var(--e)}
+.ch__o[aria-selected="true"]::after{transform:scaleY(1)}
+
+/* the inline answer — only used once the layout stacks */
+.ch__item{display:contents}
+.ch__d{display:none}
+.ch__dgo{display:inline-flex;align-items:center;gap:8px;margin-top:14px;cursor:pointer;
+  border:0;border-radius:999px;padding:10px 16px;font-size:12.5px;font-weight:600;
+  background:#fff;color:var(--ink)}
+
+@media(max-width:1020px){
+  /* stacked, the big panel sits above the list — so the list answers in place */
+  .ch__panel{display:none}
+  .ch__item{display:block}
+  .ch__o{width:100%;border-radius:var(--r-s) var(--r-s) 0 0}
+  .ch__o[aria-selected="true"]{border-radius:var(--r-s) var(--r-s) 0 0}
+  .ch__o:not([aria-selected="true"]){border-radius:var(--r-s)}
+  .ch__o[aria-selected="true"]+.ch__d{display:block;
+    padding:4px clamp(14px,4vw,19px) clamp(16px,4vw,20px);
+    border-radius:0 0 var(--r-s) var(--r-s);color:#fff;
+    background:linear-gradient(170deg,#1b1a3a,#2b1c33)}
+  /* stacked, each row is its own height — 1fr spread ten rows down a
+     100vh column and left a screenful of gaps between them */
+  .ch__list{gap:8px;grid-auto-rows:auto;align-content:start}
+  /* a finger needs more than an 8px row, and needs to see it can open */
+  .ch__o{padding:15px 16px;grid-template-columns:24px minmax(0,1fr) auto;
+    gap:0 12px;min-height:56px}
+  .ch__o b{font-size:15px}
+  .ch__o em{font-size:11.5px}
+  .ch__o:active{background:rgba(9,9,11,.12)}
+  .ch__dgo{min-height:44px}
+}
+
+/* the eleventh: the one that is not on the list.  This is the section's
+   real call to action, so it is built to outweigh the five tiles above it. */
+@keyframes kcSlot{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.42)}
+  60%{box-shadow:0 0 0 10px rgba(255,255,255,0)}}
+.kc__or{display:flex;align-items:center;gap:16px;margin-top:clamp(11px,1.3vw,18px);
+  font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+.kc__or i{flex:1;height:1px;background:var(--line)}
+.kcustom{position:relative;overflow:hidden;width:100%;margin-top:clamp(10px,1.2vw,16px);
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;
+  gap:clamp(16px,1.9vw,28px);padding:clamp(13px,1.4vw,18px) clamp(16px,1.9vw,26px);
+  border:0;border-radius:var(--r);cursor:pointer;text-align:left;color:#fff;
+  background:#050507;
+  box-shadow:0 0 0 7px rgba(9,9,11,.045), 0 40px 90px -44px rgba(0,0,0,1);
+  transition:box-shadow .45s var(--e),transform .5s var(--e)}
+.kcustom:hover{transform:translateY(-4px);
+  box-shadow:0 0 0 9px rgba(9,9,11,.07), 0 48px 104px -40px rgba(0,0,0,1)}
+/* a live gradient ring, turning — nothing else on the page has one */
+.kcustom::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  border-radius:inherit;padding:2.5px;
+  background:conic-gradient(from var(--bring),
+    #344da1 0deg,#5e78d8 70deg,#c2486e 150deg,#f25a4c 220deg,
+    #5e78d8 300deg,#344da1 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+          mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  animation:bring 7s linear infinite}
+.kcustom>*{position:relative;z-index:1}
+/* the hero's flow field, running inside the card */
+.kcustom>.kc__gl{position:absolute;inset:0;width:100%;height:100%;z-index:0;
+  border-radius:inherit}
+/* just enough scrim to hold the type over a moving field */
+.kcustom::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  border-radius:inherit;
+  background:linear-gradient(94deg,rgba(5,5,7,.84) 0%,rgba(5,5,7,.6) 40%,
+    rgba(5,5,7,.26) 76%,rgba(5,5,7,.44) 100%)}
+/* the seats, with one empty slot — the point of a custom pod */
+.kc__viz{position:relative;display:flex;align-items:center;gap:10px;flex:none;
+  padding:15px 19px;border-radius:24px;border:1px dashed rgba(255,255,255,.5);
+  background:rgba(255,255,255,.08)}
+.kc__viz i{position:relative;width:34px;height:34px;border-radius:50%;font-style:normal;
+  flex:none;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.14)}
+.kc__viz i.ai{display:grid;place-items:center;
+  border-color:rgba(61,220,151,.9);background:rgba(61,220,151,.2)}
+.kc__viz i.add{display:grid;place-items:center;font-size:20px;line-height:1;
+  color:#fff;border-style:dashed;border-color:rgba(255,255,255,.75);
+  background:none;animation:kcSlot 2.6s ease-out infinite}
+.kc__m{display:grid;gap:clamp(6px,.7vw,9px);min-width:0}
+.kcustom .kc__k{align-self:start;justify-self:start;
+  font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;
+  white-space:nowrap;color:#fff}
+.kcustom .kc__t{font-size:clamp(1rem,1.35vw,1.2rem);font-weight:400;
+  letter-spacing:-.04em;line-height:1.12;color:rgba(255,255,255,.6)}
+.kcustom .kc__t b{font-weight:400;color:#fff}
+.kcustom .kc__s{font-size:clamp(.82rem,1vw,.95rem);color:rgba(255,255,255,.45)}
+/* the same moving gradient stroke as every other button, one size up */
+.kcustom .kc__go{position:relative;display:inline-flex;align-items:center;gap:10px;
+  white-space:nowrap;font-size:15px;font-weight:600;letter-spacing:-.012em;
+  padding:17px 28px;border-radius:999px;color:#fff;isolation:isolate;
+  transition:transform .4s var(--spring)}
+.kcustom .kc__go::before{content:"";position:absolute;inset:0;z-index:1;border-radius:999px;
+  background:conic-gradient(from var(--bring),
+    rgba(255,255,255,.5)   0deg, rgba(255,255,255,.5) 110deg,
+    #344da1 150deg, #5e78d8 188deg, #c2486e 226deg, #f25a4c 264deg,
+    rgba(255,255,255,.5) 302deg, rgba(255,255,255,.5) 360deg);
+  padding:2px;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+          mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  animation:bring 4.5s linear infinite}
+.kcustom .kc__go::after{content:"";position:absolute;inset:0;z-index:0;border-radius:999px;
+  background:#0b0c11}
+.kcustom .kc__go>*,.kcustom .kc__go svg{position:relative;z-index:2}
+.kcustom:hover .kc__go{transform:translateX(4px)}
+@media(max-width:1020px){
+  .kcustom{grid-template-columns:1fr;gap:clamp(18px,4vw,26px)}
+  .kc__viz,.kcustom .kc__go{justify-self:start}
+}
+
+/* ═══════════════════════════════════════════════════════════
+   14 · CASES
+   ═══════════════════════════════════════════════════════════ */
+.cases{}
+.case{position:sticky;margin-bottom:var(--gut);will-change:transform,filter}
+.case__c{border-radius:var(--r);overflow:hidden;background:var(--paper);
+  box-shadow:0 -24px 70px -38px rgba(0,0,0,.55),inset 0 0 0 1px var(--line)}
+.case__bar{display:flex;align-items:center;gap:13px;padding:16px clamp(20px,2.4vw,32px);
+  border-bottom:1px solid var(--line)}
+.case__bar b{font-size:13.5px;font-weight:700;letter-spacing:-.025em}
+.case__b{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);
+  gap:clamp(20px,3vw,48px);padding:clamp(22px,3vw,46px)}
+@media(max-width:940px){.case__b{grid-template-columns:1fr}}
+.case__art{position:relative;border-radius:16px;overflow:hidden;background:#f5f6fa;
+  box-shadow:inset 0 0 0 1px var(--line)}
+.case__art svg{will-change:transform}
+.case__m{display:flex;flex-direction:column}
+.case__m h3{margin-top:0;font-size:clamp(1.3rem,2.4vw,2.15rem);font-weight:500;
+  letter-spacing:-.04em;line-height:1.12;color:var(--ink)}
+.case__m p{margin-top:13px;font-size:14px;color:var(--mute);max-width:42ch}
+/* share the slack above and below, instead of pushing the pod down */
+.case__pod{margin-block:auto;padding-top:clamp(18px,2.4vw,32px);
+  padding-bottom:clamp(14px,2vw,26px)}
+.case__pod svg{display:block;width:100%;height:auto;max-width:520px}
+.case__n{margin-top:clamp(20px,2.6vw,36px);padding-top:0;
+  display:flex;gap:clamp(18px,3vw,44px);flex-wrap:wrap}
+.case__n div b{display:block;font-weight:400;letter-spacing:-.045em;line-height:1;
+  font-size:clamp(1.45rem,2.5vw,2.2rem);
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.case__n div span{display:block;margin-top:8px;font-size:11px;color:var(--faint)}
+
+/* ═══════════════════════════════════════════════════════════
+   WHO OWNS WHAT — a split board with the approval gate on the seam
+   ═══════════════════════════════════════════════════════════ */
+@keyframes owSpark{0%{transform:translateY(-6%);opacity:0}
+  12%{opacity:1}88%{opacity:1}100%{transform:translateY(106%);opacity:0}}
+.ow{}
+
+.ow__board{position:relative;margin-top:clamp(16px,2vw,26px);
+  display:grid;grid-template-columns:1fr 128px 1fr;align-items:stretch;
+  border-radius:var(--r);overflow:hidden;
+  background:
+    linear-gradient(90deg,rgba(255,255,255,.05),transparent 46%),
+    linear-gradient(270deg,rgba(61,220,151,.09),transparent 46%),
+    rgba(255,255,255,.02);
+  box-shadow:inset 0 0 0 1px var(--wline)}
+.ow__col{padding:clamp(20px,2.4vw,34px);display:flex;flex-direction:column;min-width:0}
+.ow__col--a{text-align:right;align-items:flex-end}
+.ow__k{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;
+  color:rgba(255,255,255,.45)}
+.ow__k--a{color:#6fe7b4}
+.ow__role{margin-top:clamp(12px,1.5vw,18px);font-size:clamp(1.05rem,1.6vw,1.45rem);
+  font-weight:400;letter-spacing:-.03em;color:#fff}
+.ow__role--a{color:#9ff0c9}
+.ow__line{margin:9px 0 0;font-size:13.5px;line-height:1.46;color:rgba(255,255,255,.6);
+  max-width:38ch}
+.ow__verbs{list-style:none;margin:auto 0 0;padding:clamp(16px,2vw,26px) 0 0;
+  display:flex;flex-wrap:wrap;gap:6px}
+.ow__col--a .ow__verbs{justify-content:flex-end}
+.ow__verbs li{padding:5px 11px;border-radius:999px;font-size:11px;letter-spacing:.02em;
+  color:rgba(255,255,255,.6);box-shadow:inset 0 0 0 1px var(--wline)}
+.ow__verbs--a li{color:rgba(159,240,201,.9);box-shadow:inset 0 0 0 1px rgba(61,220,151,.26)}
+
+/* the seam: where the draft stops and a person takes over */
+.ow__seam{position:relative}
+.ow__seam::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;
+  transform:translateX(-.5px);
+  background:linear-gradient(180deg,transparent,rgba(255,255,255,.22) 18%,
+    rgba(255,255,255,.22) 82%,transparent)}
+.ow__spark{position:absolute;left:50%;top:0;width:3px;height:22%;
+  transform:translateX(-1.5px);border-radius:2px;
+  background:linear-gradient(180deg,transparent,#3ddc97,transparent);
+  animation:owSpark 3.8s linear infinite}
+.ow__gate{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+  padding:7px 13px;border-radius:999px;background:#0d0e14;color:rgba(255,255,255,.7);
+  font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),0 0 26px -8px rgba(61,220,151,.6)}
+.ow__every{margin:clamp(16px,2vw,24px) 0 0;text-align:center;font-size:11px;
+  letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:rgba(255,255,255,.4)}
+/* the roles run past instead of stacking up and fading out */
+@keyframes owRoll{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+.ow__chips{margin-top:clamp(10px,1.2vw,16px);overflow:hidden}
+.ow__track{display:flex;width:max-content;gap:6px;animation:owRoll 42s linear infinite}
+.ow__chips:hover .ow__track{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.ow__track{animation:none}}
+.ow__chip{flex:none;white-space:nowrap;padding:5px 12px;border-radius:999px;
+  font-size:11.5px;letter-spacing:.01em;color:rgba(255,255,255,.62);
+  box-shadow:inset 0 0 0 1px var(--wline)}
+.ow__foot{margin:clamp(14px,1.8vw,22px) 0 0;text-align:center;font-size:12.5px;
+  color:rgba(255,255,255,.5)}
+.ow__foot b{font-weight:600;color:rgba(255,255,255,.8)}
+@media(max-width:860px){
+  .ow__board{grid-template-columns:1fr;row-gap:0}
+  .ow__col--a{text-align:left;align-items:flex-start}
+  .ow__col--a .ow__verbs{justify-content:flex-start}
+  .ow__seam{height:54px}
+  .ow__seam::before{left:0;right:0;top:50%;bottom:auto;width:auto;height:1px;
+    transform:none;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22) 18%,
+      rgba(255,255,255,.22) 82%,transparent)}
+  .ow__spark{display:none}
+}
+
+/* ═══════════════════════════════════════════════════════════
+   17 · REACH
+   ═══════════════════════════════════════════════════════════ */
+.reach{overflow:hidden;cursor:grab;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.reach.drag{cursor:grabbing}
+.mq{display:flex;gap:9px;width:max-content;will-change:transform;
+  -webkit-user-drag:none}
+.mq+.mq{margin-top:9px}
+.tag{flex:none;padding:13px 23px;border-radius:999px;font-size:13.5px;font-weight:500;
+  color:rgba(255,255,255,.55);background:rgba(255,255,255,.04);
+  box-shadow:inset 0 0 0 1px var(--wline);white-space:nowrap;
+  transition:color .35s,background .35s,box-shadow .35s}
+.tag:hover{color:#fff;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px var(--wline-2)}
+
+/* ═══════════════════════════════════════════════════════════
+   18 · TALK
+   ═══════════════════════════════════════════════════════════ */
+
+/* ═══════════════════════════════════════════════════════════
+   19 · FOOTER
+   ═══════════════════════════════════════════════════════════ */
+.foot{position:relative;z-index:2;max-width:var(--maxw);margin:0 auto;
+  padding:clamp(56px,7vw,104px) var(--pad) clamp(24px,3vw,42px)}
+.foot__id{display:grid;gap:clamp(12px,1.6vw,20px);min-width:0;flex:1 1 auto}
+.foot__cta{margin-left:auto;align-self:center;flex:none}
+.foot__t{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-end;
+  padding-bottom:clamp(24px,3vw,42px);border-bottom:1px solid var(--wline)}
+.foot__note{margin:0;font-size:15px;line-height:1.5;color:rgba(255,255,255,.45)}
+/* one line on the web — the 42ch measure was breaking it in two */
+@media(min-width:900px){.foot__note{white-space:nowrap}}
+/* once the row wraps, the auto margin shoves the line to the right edge —
+   it has to flush left with the wordmark instead */
+@media(max-width:820px){
+  .foot__t{align-items:flex-start}
+  .foot__cta{margin-left:0;align-self:flex-start}
+}
+.foot__big{position:relative;width:clamp(240px,52vw,620px);line-height:0;
+  cursor:default;-webkit-user-select:none;user-select:none}
+.foot__big>.bsm{width:100%;height:auto;opacity:.34}
+.foot__big i{position:absolute;inset:0;font-style:normal;
+  -webkit-mask-image:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),#000 0%,transparent 72%);
+          mask-image:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),#000 0%,transparent 72%)}
+.foot__big i .bsm{width:100%;height:auto}
+.foot__b{display:flex;flex-wrap:wrap;gap:20px;align-items:center;padding-top:22px;
+  font-size:12px;color:rgba(255,255,255,.55)}
+.foot__b a{position:relative}
+.foot__b a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;
+  background:currentColor;transform:scaleX(0);transform-origin:100% 50%;
+  transition:transform .45s var(--e)}
+.foot__b a:hover{color:#fff}
+.foot__b a:hover::after{transform:scaleX(1);transform-origin:0 50%}
+.foot__b .sp{margin-left:auto}
+
+/* ═══════════════════════════════════════════════════════════
+   20 · REVEAL + MOTION PREFS
+   ═══════════════════════════════════════════════════════════ */
+.r{opacity:0;transform:translate3d(0,30px,0);
+  transition:opacity 1s var(--e),transform 1s var(--e)}
+.r.in{opacity:1;transform:none}
+.r2{transition-delay:.09s}.r3{transition-delay:.18s}.r4{transition-delay:.27s}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:smooth}
+  .r{opacity:1!important;transform:none!important}
+  .sp-w>span,.hero h1 .sp-l>span{transform:none!important}
+  .fade{opacity:1!important;transform:none!important}
+  .cur,.cur-d,.grain{display:none!important}
+  .btn::before,.kcustom .kc__go::before{animation:none}
+  .case{position:static!important;transform:none!important;filter:none!important}
+  .tick__t,.mq{transform:none!important}
+  .pre{display:none}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- the wordmark, once — every logo on the page is a <use> of this -->
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+<defs>
+<linearGradient id="bsGrad" x1="138.748" y1="6.46715" x2="-76.0286" y2="7.58445" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F25A4C"/><stop offset="0.627222" stop-color="#344DA1"/>
+</linearGradient>
+</defs>
+<symbol id="bsMark" viewBox="0 0 132 21">
+<path fill="url(#bsGrad)" d="M7.05386 6.20419C8.77683 6.20419 10.218 6.82413 11.3773 8.06402C12.5368 9.28781 13.1164 10.8175 13.1164 12.6532C13.1164 14.4889 12.5368 16.0267 11.3773 17.2665C10.218 18.4903 8.77683 19.1023 7.05386 19.1023C5.9589 19.1023 4.9847 18.8204 4.13127 18.2569C3.27783 17.6933 2.61763 16.9285 2.15066 15.9623V18.8125H0.000976562V1.42175H2.15066V9.34416C2.61763 8.37802 3.27783 7.61315 4.13127 7.04957C4.9847 6.48597 5.9589 6.20419 7.05386 6.20419ZM3.38249 15.2376C4.21983 15.914 5.26649 16.2521 6.52248 16.2521C7.77847 16.2521 8.81709 15.914 9.63835 15.2376C10.4757 14.5453 10.8943 13.6837 10.8943 12.6532C10.8943 11.6226 10.4757 10.7692 9.63835 10.0929C8.81709 9.40052 7.77847 9.05432 6.52248 9.05432C5.26649 9.05432 4.21983 9.40052 3.38249 10.0929C2.56127 10.7692 2.15066 11.6226 2.15066 12.6532C2.15066 13.6837 2.56127 14.5453 3.38249 15.2376ZM24.577 6.49403H26.7025V18.8125H24.577V16.1797C23.6753 18.1281 22.1778 19.1023 20.0844 19.1023C18.6835 19.1023 17.5564 18.6675 16.7029 17.798C15.8495 16.9285 15.4227 15.7771 15.4227 14.344V6.49403H17.5724V13.5469C17.5724 14.3681 17.8784 15.0283 18.4902 15.5276C19.1182 16.0105 19.9476 16.2521 20.9781 16.2521C22.057 16.2521 22.9265 16.0026 23.5867 15.5033C24.247 15.0042 24.577 14.336 24.577 13.4986V6.49403ZM30.997 4.39265C30.4656 4.39265 30.0228 4.24773 29.6685 3.95789C29.3304 3.65194 29.1613 3.27353 29.1613 2.82266C29.1613 2.37179 29.3304 1.99338 29.6685 1.68744C30.0228 1.38149 30.4656 1.22852 30.997 1.22852C31.5123 1.22852 31.9389 1.38149 32.2771 1.68744C32.6314 1.99338 32.8085 2.37179 32.8085 2.82266C32.8085 3.27353 32.6314 3.65194 32.2771 3.95789C31.9389 4.24773 31.5123 4.39265 30.997 4.39265ZM29.91 18.8125V6.49403H32.0597V18.8125H29.91ZM35.2408 18.8125V1.42175H37.3905V18.8125H35.2408ZM50.837 1.42175H52.9626V18.8125H50.837V15.914C50.37 16.8962 49.7098 17.6772 48.8564 18.2569C48.003 18.8204 47.0287 19.1023 45.9338 19.1023C44.1947 19.1023 42.7455 18.4903 41.5862 17.2665C40.4429 16.0267 39.8712 14.4889 39.8712 12.6532C39.8712 10.8175 40.4429 9.28781 41.5862 8.06402C42.7455 6.82413 44.1947 6.20419 45.9338 6.20419C47.0287 6.20419 48.003 6.49403 48.8564 7.07371C49.7098 7.63731 50.37 8.41022 50.837 9.39247V1.42175ZM46.4652 16.2521C47.7051 16.2521 48.7437 15.914 49.581 15.2376C50.4184 14.5453 50.837 13.6837 50.837 12.6532C50.837 11.6226 50.4184 10.7692 49.581 10.0929C48.7437 9.40052 47.7051 9.05432 46.4652 9.05432C45.2092 9.05432 44.1625 9.40052 43.3252 10.0929C42.4878 10.7692 42.0692 11.6226 42.0692 12.6532C42.0692 13.6837 42.4878 14.5453 43.3252 15.2376C44.1625 15.914 45.2092 16.2521 46.4652 16.2521ZM66.6531 19.1023C65.059 19.1023 63.7386 18.6917 62.692 17.8704C61.6453 17.0492 61.122 16.0348 61.122 14.827H63.2474C63.2474 15.294 63.5696 15.6805 64.2136 15.9864C64.8577 16.2763 65.679 16.4212 66.6774 16.4212C67.6757 16.4212 68.4889 16.3005 69.1169 16.0589C69.7449 15.8174 70.0588 15.5114 70.0588 15.1411C70.0588 14.7707 69.7368 14.4809 69.0927 14.2716C68.4647 14.0622 67.4744 13.8689 66.1218 13.6918C64.6726 13.5147 63.5132 13.1202 62.6437 12.5083C61.7741 11.8803 61.3393 11.0349 61.3393 9.97216C61.3393 8.81278 61.8386 7.89494 62.8369 7.21864C63.8513 6.54233 65.1154 6.20419 66.629 6.20419C68.1748 6.20419 69.455 6.59869 70.4695 7.38771C71.4839 8.16063 71.9912 9.13483 71.9912 10.3103H69.8415C69.8415 9.89165 69.5355 9.5535 68.9236 9.29585C68.3278 9.02212 67.563 8.88525 66.629 8.88525C65.7112 8.88525 64.9543 8.99796 64.3585 9.2234C63.7789 9.43272 63.489 9.71452 63.489 10.0688C63.489 10.4069 63.795 10.6887 64.4069 10.9141C65.0349 11.1235 66.0172 11.3168 67.3536 11.4939C70.5903 11.9125 72.2085 13.1443 72.2085 15.1894C72.2085 16.3971 71.6852 17.3551 70.6385 18.0637C69.5919 18.7561 68.2634 19.1023 66.6531 19.1023ZM81.8346 9.29585H77.9941V14.6339C77.9941 15.5355 78.5899 15.9864 79.7814 15.9864H81.593V18.8125H79.5641C77.1004 18.8125 75.8685 17.6289 75.8685 15.2619V9.29585H73.3083V6.49403H75.8685V3.45066L77.9941 2.87097V6.49403H81.8346V9.29585ZM93.1227 6.49403H95.248V18.8125H93.1227V16.1797C92.2209 18.1281 90.7234 19.1023 88.63 19.1023C87.2291 19.1023 86.102 18.6675 85.2485 17.798C84.3951 16.9285 83.9684 15.7771 83.9684 14.344V6.49403H86.118V13.5469C86.118 14.3681 86.424 15.0283 87.0358 15.5276C87.6638 16.0105 88.4932 16.2521 89.5237 16.2521C90.6026 16.2521 91.4721 16.0026 92.1323 15.5033C92.7926 15.0042 93.1227 14.336 93.1227 13.4986V6.49403ZM108.721 1.42175H110.847V18.8125H108.721V15.914C108.254 16.8962 107.594 17.6772 106.741 18.2569C105.887 18.8204 104.913 19.1023 103.818 19.1023C102.079 19.1023 100.63 18.4903 99.4701 17.2665C98.3268 16.0267 97.7551 14.4889 97.7551 12.6532C97.7551 10.8175 98.3268 9.28781 99.4701 8.06402C100.63 6.82413 102.079 6.20419 103.818 6.20419C104.913 6.20419 105.887 6.49403 106.741 7.07371C107.594 7.63731 108.254 8.41022 108.721 9.39247V1.42175ZM104.349 16.2521C105.589 16.2521 106.628 15.914 107.465 15.2376C108.303 14.5453 108.721 13.6837 108.721 12.6532C108.721 11.6226 108.303 10.7692 107.465 10.0929C106.628 9.40052 105.589 9.05432 104.349 9.05432C103.093 9.05432 102.047 9.40052 101.209 10.0929C100.372 10.7692 99.9535 11.6226 99.9535 12.6532C99.9535 13.6837 100.372 14.5453 101.209 15.2376C102.047 15.914 103.093 16.2521 104.349 16.2521ZM115.157 4.39265C114.626 4.39265 114.184 4.24773 113.829 3.95789C113.491 3.65194 113.322 3.27353 113.322 2.82266C113.322 2.37179 113.491 1.99338 113.829 1.68744C114.184 1.38149 114.626 1.22852 115.157 1.22852C115.673 1.22852 116.099 1.38149 116.437 1.68744C116.792 1.99338 116.969 2.37179 116.969 2.82266C116.969 3.27353 116.792 3.65194 116.437 3.95789C116.099 4.24773 115.673 4.39265 115.157 4.39265ZM114.071 18.8125V6.49403H116.22V18.8125H114.071ZM125.246 19.1023C123.363 19.1023 121.792 18.4903 120.537 17.2665C119.281 16.0267 118.653 14.4889 118.653 12.6532C118.653 10.8175 119.281 9.28781 120.537 8.06402C121.792 6.82413 123.363 6.20419 125.246 6.20419C127.114 6.20419 128.676 6.82413 129.933 8.06402C131.204 9.28781 131.841 10.8175 131.841 12.6532C131.841 14.4889 131.204 16.0267 129.933 17.2665C128.676 18.4903 127.114 19.1023 125.246 19.1023ZM122.107 15.2376C122.944 15.914 123.991 16.2521 125.246 16.2521C126.503 16.2521 127.542 15.914 128.363 15.2376C129.2 14.5453 129.618 13.6837 129.618 12.6532C129.618 11.6226 129.2 10.7692 128.363 10.0929C127.542 9.40052 126.503 9.05432 125.246 9.05432C123.991 9.05432 122.944 9.40052 122.107 10.0929C121.285 10.7692 120.875 11.6226 120.875 12.6532C120.875 13.6837 121.285 14.5453 122.107 15.2376Z"/>
+</symbol>
+</svg>
+
+
+<!-- ───────── CURTAIN ───────── -->
+<div class="pre" id="pre" role="status" aria-live="polite" aria-label="Loading">
+  <div class="pre__in">
+    <div class="pre__w"><i><b><svg class="bsm" viewBox="0 0 132 21" aria-hidden="true" focusable="false"><use href="#bsMark"/></svg></b></i></div>
+    <div class="pre__bar"><i id="preBar"></i></div>
+    <div class="pre__n"><span id="preN">0</span>%</div>
+  </div>
+</div>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="prog" id="prog" aria-hidden="true"></div>
+<div class="cur" id="cur" aria-hidden="true"><span id="curT"></span></div>
+<div class="cur-d" id="curd" aria-hidden="true"></div>
+
+<!-- ───────── RAIL ───────── -->
+
+<!-- ───────── NAV ───────── -->
+<nav class="nav" id="nav" aria-label="Main">
+  <div class="nav__in">
+    <a class="logo" href="#top" aria-label="Build Studio, home"><svg class="bsm" viewBox="0 0 132 21" aria-hidden="true" focusable="false"><use href="#bsMark"/></svg></a>
+    <div class="navl" id="navl">
+      <span class="pip" id="pip" aria-hidden="true"></span>
+      <a href="#pod">The pod</a><a href="#shift">The shift</a>
+      <a href="#configure">Start here</a><a href="#owns">Who owns what</a><a href="#work">Work</a>
+    </div>
+    <a class="btn nav__cta" href="https://www.truminds.com/en/contactUs" target="_blank" rel="noopener" data-mag>
+      <span class="btn__t"><s>Get in touch</s><s aria-hidden="true">Get in touch</s></span>
+      <span class="btn__ar" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><i></i><i></i></button>
+  </div>
+</nav>
+<div class="sheet" id="sheet" aria-hidden="true">
+  <a href="#pod"><span>The pod</span></a><a href="#owns"><span>Who owns what</span></a>
+  <a href="#shift"><span>The shift</span></a>
+  <a href="#configure"><span>Start here</span></a>
+  <a href="#owns"><span>Who owns what</span></a>
+  <a href="#work"><span>Work</span></a>
+  <a href="https://www.truminds.com/en/contactUs" target="_blank" rel="noopener"><span>Get in touch</span></a>
+</div>
+
+<main id="main">
+
+<!-- ───────── HERO ───────── -->
+<header class="hero" id="top">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <canvas class="hero__mesh" id="mesh" aria-hidden="true"></canvas>
+  <div class="hero__lines" aria-hidden="true"></div>
+
+  <div class="hero__vig" aria-hidden="true"></div>
+
+  <div class="hero__in" id="heroIn">
+    <h1 class="display">
+      <span class="sp-l"><span>Buy an <span class="dot">outcome</span></span></span>
+    </h1>
+    <p class="hero__lead fade f1"><span class="sp-l"><span>Not a headcount.</span></span></p>
+    <p class="hero__sub fade f1">Build Studio is Truminds' AI Pod delivery practice. One team,
+      sized to one outcome — engineers, AI agents, and a person approving every real change.</p>
+    <div class="hero__row fade f2">
+      <a class="btn" href="#configure" data-mag>
+        <span class="btn__t"><s>Shape your POD</s><s aria-hidden="true">Shape your POD</s></span>
+        <span class="btn__ar" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+    </div>
+  </div>
+  <div class="tick" id="tick" data-cur="drag"><div class="tick__t" id="tickT"></div></div>
+</header>
+
+
+
+<!-- ───────── STATEMENT · the morph ───────── -->
+<section class="zone-d morph" id="morph" aria-label="From headcount to outcomes">
+  <canvas id="morphC" aria-hidden="true"></canvas>
+  <div class="wrap morph__in">
+    <div class="stmt">
+      <h2 class="sr">From hours to outcomes</h2>
+      <p class="stmt__p">Stop buying hours and start buying
+        <em>outcomes.</em></p>
+    </div>
+    <div class="morph__r">
+      <div class="mstat">
+        <span class="mstat__k">What you buy today</span>
+        <b>Hours</b>
+        <span class="mstat__d">You decide who does what, chase the status,
+          and carry the risk on your own.</span>
+      </div>
+      <div class="mdiv">versus</div>
+      <div class="mstat mstat--b">
+        <span class="mstat__k">What you buy from a pod</span>
+        <b>An outcome</b>
+        <span class="mstat__d">We size the team, run delivery end to end,
+          and the risk is shared.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── 01 THE POD ───────── -->
+<section class="zone-d" id="pod">
+  <div class="wrap">
+    <div class="shead">
+      <div><h2 class="d2" data-split>The pod</h2>
+      </div>
+      <p class="lede r r2">Not a pool of people you manage. One team, sized to one outcome,
+        with the gates already built in.</p>
+    </div>
+
+    <div class="podgrid">
+
+      <div class="pc pc--l pc--a" data-hl="core">
+        <span class="pc__n">01</span>
+        <p>Scoped to a result, not to a number of hours.</p>
+      </div>
+
+      <div class="pc pc--r pc--b" data-hl="seats">
+        <span class="pc__n">02</span>
+        <p>Three specialists and five AI agents, working as one team.</p>
+      </div>
+
+      <div class="podviz">
+        <div class="viz" id="viz">
+          <svg viewBox="0 0 600 420" role="img" aria-label="Diagram of a pod: each specialist paired with their own AI agent">
+            <defs>
+              <linearGradient id="gHub" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#5e78d8"/><stop offset=".55" stop-color="#c2486e"/>
+                <stop offset="1" stop-color="#f25a4c"/></linearGradient>
+              <radialGradient id="gGlow"><stop offset="0" stop-color="#5e78d8" stop-opacity=".45"/>
+                <stop offset="1" stop-color="#5e78d8" stop-opacity="0"/></radialGradient>
+            </defs>
+            <circle cx="300" cy="205" r="132" fill="url(#gGlow)"/>
+            <g id="vLines"></g><g id="vPulse"></g><g id="vNodes"></g><g id="vLabels"></g>
+            <g id="vHub">
+              <circle cx="300" cy="205" r="44" fill="url(#gHub)"/>
+              <circle cx="300" cy="205" r="44" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="1"/>
+              <circle id="vRing" cx="300" cy="205" r="54" fill="none" stroke="rgba(255,255,255,.14)"
+                      stroke-width="1" stroke-dasharray="3 7"/>
+              <text class="vhub-t" x="300" y="199" text-anchor="middle">POD</text>
+              <text class="vhub-s" x="300" y="213" text-anchor="middle" id="vHubN"></text>
+              <text class="vhub-s" x="300" y="225" text-anchor="middle" id="vHubN2"></text>
+            </g>
+          </svg>
+                  </div>
+      </div>
+
+      <div class="pc pc--l pc--c" data-hl="fde">
+        <span class="pc__n">03</span>
+        <p>The FDE works alongside your team, inside the pod.</p>
+      </div>
+
+      <div class="pc pc--r pc--d" data-hl="ai">
+        <span class="pc__n">04</span>
+        <p>AI never merges. A person approves every change.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ───────── 02 THE SHIFT ───────── -->
+<section class="zone-d" id="shift">
+  <div class="wrap">
+    <div class="shead">
+      <div><h2 class="d2" data-split>The shift</h2>
+      </div>
+      <p class="lede r r2">Same engineers either way. What changes is who runs delivery,
+        who carries the risk, and what you are shown on a Friday.</p>
+    </div>
+    <div class="sw r">
+
+      <figure class="sw__c">
+        <figcaption class="sw__h"><span class="sw__k">Traditional T&amp;M</span>
+          <b>You run delivery</b></figcaption>
+        <svg viewBox="0 0 520 430" role="img"
+             aria-label="You at the top, connected by six separate lines to six engineers, who you then have to assemble into an outcome yourself.">
+          <g class="sw__ln" id="swL"></g>
+          <g class="sw__ln sw__ln--d" id="swL2"></g>
+          <g id="swLp"></g>
+          <rect x="200" y="28" width="120" height="44" rx="22" class="sw__box"/>
+          <text x="260" y="56" class="sw__t" text-anchor="middle">You</text>
+          <g id="swLn"></g>
+          <rect x="166" y="318" width="188" height="44" rx="22" class="sw__out"/>
+          <text x="260" y="346" class="sw__t" text-anchor="middle">An outcome</text>
+          <text x="260" y="402" class="sw__cap" text-anchor="middle">Six threads, all yours to coordinate</text>
+        </svg>
+      </figure>
+
+      <div class="sw__mid" aria-hidden="true"><span>becomes</span></div>
+
+      <figure class="sw__c sw__c--b">
+        <figcaption class="sw__h"><span class="sw__k sw__k--b">The Truminds POD</span>
+          <b>We run delivery</b></figcaption>
+        <svg viewBox="0 0 520 430" role="img"
+             aria-label="You connected by one line to a pod of specialists, each paired with their own AI agent, and the pod to an outcome.">
+          <defs>
+            <linearGradient id="gOut" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#5e78d8"/><stop offset=".55" stop-color="#c2486e"/>
+              <stop offset="1" stop-color="#f25a4c"/></linearGradient>
+          </defs>
+          <path d="M260 72 V150" class="sw__ln"/>
+          <path d="M260 274 V318" class="sw__ln"/>
+          <g id="swRp"></g>
+          <rect x="200" y="28" width="120" height="44" rx="22" class="sw__box"/>
+          <text x="260" y="56" class="sw__t" text-anchor="middle">You</text>
+          <rect x="-4" y="152" width="528" height="118" rx="26" class="sw__pod"/>
+          <text x="22" y="174" class="sw__pk">POD</text>
+          <g id="swRn"></g>
+          <rect x="166" y="318" width="188" height="44" rx="22" fill="url(#gOut)"/>
+          <text x="260" y="346" class="sw__t" text-anchor="middle">An outcome</text>
+          <text x="260" y="402" class="sw__cap" text-anchor="middle">One thread, and the gates are built in</text>
+        </svg>
+      </figure>
+    </div>
+
+
+  </div>
+</section>
+
+<!-- ───────── 03 CONFIGURE ───────── -->
+<section class="zone-l" id="configure">
+  <div class="wrap">
+    <div class="shead">
+      <div><h2 class="d2" data-split>Start here</h2>
+      </div>
+      <p class="lede r r2">Five pods, each a forward-deployed team with the Truminds AI
+        Skill Library built in. Anything else, we shape around your outcome.</p>
+    </div>
+
+    <div class="chooser r">
+      <!-- the answer, written out -->
+      <div class="ch__panel">
+        <p class="ch__kicker" id="chKick"></p>
+        <h3 class="ch__q" id="chQ"></h3>
+        <p class="ch__short" id="chShort"></p>
+        <div class="ch__dels" id="chDels"></div>
+        <p class="ch__lib" id="chLib"></p>
+        <button class="btn ch__cta" type="button" id="chGo">
+          <span class="btn__t"><s>Start with this pod</s><s aria-hidden="true">Start with this pod</s></span>
+          <span class="btn__ar" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </button>
+      </div>
+
+      <!-- the five -->
+      <div class="ch__list" id="chList" role="listbox"
+           aria-label="Choose a pod"></div>
+    </div>
+
+    <div class="kc__or" aria-hidden="true"><i></i><span>or</span><i></i></div>
+
+    <button class="kcustom" type="button" id="chCustom">
+      <canvas class="kc__gl" id="kcGl" aria-hidden="true"></canvas>
+      <span class="kc__viz" aria-hidden="true">
+        <i></i><i class="ai"><svg viewBox="0 -1.25 24 24" width="16" height="16" fill="none"
+          stroke="#3ddc97" stroke-width="2" stroke-linecap="round"><path d="M12 3v3"/>
+          <rect x="4" y="6.5" width="16" height="13" rx="4.5"/><path d="M1.6 12.5h2.4M20 12.5h2.4"/>
+          <circle cx="9" cy="13" r="1.5" fill="#3ddc97" stroke="none"/>
+          <circle cx="15" cy="13" r="1.5" fill="#3ddc97" stroke="none"/></svg></i><i></i><i class="add">+</i>
+      </span>
+      <span class="kc__m">
+        <span class="kc__k">Custom pod</span>
+        <span class="kc__t">None of the five? <b>Describe the outcome and we will
+          shape a pod around it.</b></span>
+        <span class="kc__s">Roles, AI agents and gates, set to your situation.</span>
+      </span>
+      <span class="kc__go"><span>Tell us the outcome</span><svg viewBox="0 0 12 12" fill="none" width="11" height="11" aria-hidden="true"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </button>
+  </div>
+</section>
+
+
+<!-- ───────── 04 WHO OWNS WHAT ───────── -->
+<section class="zone-d" id="owns">
+  <div class="wrap">
+    <div class="shead">
+      <div><h2 class="d2" data-split>Who owns what</h2>
+      </div>
+      <p class="lede r r2">AI increases capacity. People own the outcome. Pick a seat and see
+        exactly where the line falls.</p>
+    </div>
+
+    <div class="ow r r2">
+      <div class="ow__board">
+        <div class="ow__col ow__col--h">
+          <span class="ow__k">The specialist</span>
+          <b class="ow__role">Owns the outcome</b>
+          <p class="ow__line">Sets the direction, makes the technical decisions, approves the
+            work, and answers for quality, security and what happens after release.</p>
+          <ul class="ow__verbs">
+            <li>Directs</li><li>Decides</li><li>Approves</li><li>Is accountable</li>
+          </ul>
+        </div>
+
+        <div class="ow__seam" aria-hidden="true">
+          <i class="ow__spark"></i>
+          <span class="ow__gate"><svg viewBox="0 0 14 14" width="11" height="11" fill="none"
+            stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <rect x="2.6" y="6.2" width="8.8" height="6.2" rx="1.6"/>
+            <path d="M4.6 6.2V4.4a2.4 2.4 0 0 1 4.8 0v1.8"/></svg>approval gate</span>
+        </div>
+
+        <div class="ow__col ow__col--a">
+          <span class="ow__k ow__k--a">The AI agent</span>
+          <b class="ow__role ow__role--a">Adds the capacity</b>
+          <p class="ow__line">Reads the code, the brief and the data; drafts code, tests,
+            scripts and documents; runs the checks and produces the evidence — bounded work,
+            inside approved access.</p>
+          <ul class="ow__verbs ow__verbs--a">
+            <li>Analyses</li><li>Drafts</li><li>Executes</li><li>Validates</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="ow__every">The same split holds in every seat, in every pod</p>
+      <div class="ow__chips" id="ownChips" aria-hidden="true"></div>
+
+      <p class="ow__foot"><b>AI never merges.</b> Everything above the gate is a draft until
+        a person signs it off.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── 05 WORK ───────── -->
+<section class="zone-l" id="work">
+  <div class="wrap">
+    <div class="shead">
+      <div><h2 class="d2" data-split>Case studies</h2>
+      </div>
+      <p class="lede r r2">Two outcomes, each delivered by one of the pods above. The same
+        pod shape in both: three specialists and five AI agents, one thread of delivery.</p>
+    </div>
+    <div class="cases" id="cases"></div>
+  </div>
+</section>
+
+
+
+
+
+<!-- ───────── 07 REACH ───────── -->
+<section class="zone-d" id="reach">
+  <div class="wrap">
+    <div class="shead">
+      <div><h2 class="d2" data-split>Reach</h2>
+      </div>
+      <p class="lede r r2">“Do you know my industry?” The library is domain-agnostic — a new
+        domain arrives as a domain pack, and the core skills stay the same.</p>
+    </div>
+  </div>
+  <div class="reach r" id="reachBox" data-cur="drag">
+    <div class="mq" id="mq1"></div><div class="mq" id="mq2"></div>
+  </div>
+</section>
+
+<!-- ───────── TALK ───────── -->
+
+</main>
+
+<footer class="foot">
+  <div class="foot__t">
+    <div class="foot__id">
+      <div class="foot__big" id="footBig"><svg class="bsm" viewBox="0 0 132 21" aria-hidden="true" focusable="false"><use href="#bsMark"/></svg><i aria-hidden="true"><svg class="bsm" viewBox="0 0 132 21" aria-hidden="true" focusable="false"><use href="#bsMark"/></svg></i></div>
+      <p class="foot__note">Part of Truminds. Engineers, AI agents, and a method that holds up.</p>
+    </div>
+    <a class="btn foot__cta" href="https://www.truminds.com/en/contactUs" target="_blank" rel="noopener" data-mag>
+      <span class="btn__t"><s>Talk to Truminds</s><s aria-hidden="true">Talk to Truminds</s></span>
+      <span class="btn__ar" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+  </div>
+  <div class="foot__b">
+    <span>© 2026 Truminds. All rights reserved.</span>
+    <a href="#top" class="sp">Back to top ↑</a>
+  </div>
+</footer>
+
+<script>
+"use strict";
+/* ═══════════════════════════════════════════════════════════
+   MICRO-ENGINE
+   ═══════════════════════════════════════════════════════════ */
+const RM    = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TOUCH = matchMedia('(hover:none), (pointer:coarse)').matches;
+const $     = (s,c)=> (c||document).querySelector(s);
+const $$    = (s,c)=> [...(c||document).querySelectorAll(s)];
+const el    = (t,c,h)=>{const n=document.createElement(t); if(c)n.className=c; if(h!=null)n.innerHTML=h; return n;};
+const lerp  = (a,b,t)=>a+(b-a)*t;
+const clamp = (v,a,b)=>v<a?a:v>b?b:v;
+const inv   = (v,a,b)=>clamp((v-a)/(b-a||1),0,1);
+
+/* ── ONE rAF loop everybody subscribes to ───────────────── */
+const Loop = (()=>{ const fns=new Set(); let run=false,last=performance.now();
+  function frame(now){ const dt=Math.min(50,now-last); last=now;
+    fns.forEach(f=>f(dt,now)); if(fns.size) requestAnimationFrame(frame); else run=false; }
+  return { add(f){ fns.add(f); if(!run){run=true;last=performance.now();requestAnimationFrame(frame);} },
+           rm(f){ fns.delete(f); } };
+})();
+
+/* ── SCROLL: native.  A wheel-intercepting smooth scroller fights
+      scroll-snap, so the page uses the browser's own scrolling. ── */
+const Scroll = {
+  get y(){ return window.scrollY; },
+  get v(){ return 0; },
+  to(y){ window.scrollTo({top:Math.max(0,y), behavior:'smooth'}); },
+  sync(){}
+};
+
+/* ── SCROLL TRIGGERS: cached geometry, one pass per frame ── */
+const ST = (()=>{
+  const list=[];
+  function measure(){
+    const sy = scrollY;
+    list.forEach(t=>{ const r=t.el.getBoundingClientRect();
+      t.top = r.top + sy; t.h = r.height; });
+  }
+  function run(){
+    const y = Scroll.y, vh = innerHeight;
+    for(const t of list){
+      const s = t.top - vh*t.s, e = t.top + t.h - vh*t.e;
+      t.fn(inv(y, s, e), y, t);
+    }
+  }
+  addEventListener('resize', ()=>{ measure(); run(); }, {passive:true});
+  addEventListener('load',   ()=>{ measure(); run(); });
+  if(document.fonts) document.fonts.ready.then(()=>{ measure(); run(); });
+  return {
+    add(el,fn,s,e){ list.push({el,fn,s:s??1,e:e??0}); },
+    measure, run
+  };
+})();
+
+/* ── REVEAL ─────────────────────────────────────────────── */
+const revealIO = new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){ e.target.classList.add('in'); revealIO.unobserve(e.target); }
+}),{threshold:.12, rootMargin:'0px 0px -6% 0px'});
+
+/* ── SPLIT TEXT (words, line-safe) ──────────────────────── */
+function splitWords(node){
+  if(node.dataset.splitDone) return;
+  node.dataset.splitDone='1';
+  const frag = document.createDocumentFragment();
+  [...node.childNodes].forEach(n=>{
+    if(n.nodeType===3){
+      n.textContent.split(/(\s+)/).forEach(tok=>{
+        if(!tok) return;
+        if(/^\s+$/.test(tok)){ frag.appendChild(document.createTextNode(' ')); return; }
+        const w=el('span','sp-w'); const i=el('span',null,tok); w.appendChild(i); frag.appendChild(w);
+      });
+    } else if(n.nodeType===1){
+      const w=el('span','sp-w'); const i=el('span'); i.appendChild(n.cloneNode(true));
+      i.className = n.className || ''; w.appendChild(i); frag.appendChild(w);
+    }
+  });
+  node.innerHTML=''; node.appendChild(frag);
+  $$('.sp-w>span',node).forEach((s,i)=> s.style.transitionDelay = (i*50)+'ms');
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){ node.classList.add('sp-on'); io.disconnect(); }
+  }),{threshold:.2});
+  io.observe(node);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   DATA
+   ═══════════════════════════════════════════════════════════ */
+const PODS=[
+ {no:'01',n:'Enterprise Application Modernization',
+  d:'A forward-deployed engineering team supported by reusable AI engineering skills.',
+  team:['FDE Lead','FDE Solution Architect','AI Modernization Engineer',
+        'AI Application Engineer','AI Platform Engineer','QA Engineer'],
+  skills:'Assessment, architecture, code modernization, development, deployment and validation.',
+  solves:['Legacy applications on outdated technologies and frameworks.',
+          'Monolithic architectures that are hard to scale and maintain.',
+          'High technical debt and rising maintenance costs.',
+          'Slow development and release cycles.',
+          'Migrations to cloud platforms.',
+          'Integrating legacy applications with modern enterprise systems.']},
+ {no:'02',n:'Enterprise AI Engineering',
+  d:'A forward-deployed engineering team that builds and integrates enterprise AI solutions.',
+  team:['FDE Lead','FDE Solution Architect','AI Engineer','AI Application Engineer',
+        'AI Data Engineer','AI Evaluation Engineer','AI Platform & MLOps Engineer'],
+  skills:'AI solution design, knowledge retrieval, model integration, application development, evaluation and deployment.',
+  solves:['Concerns around AI accuracy, security, scalability and governance.',
+          'Integrating LLMs with enterprise applications and data.',
+          'Existing applications lacking intelligent capabilities.',
+          'Manual retrieval and repetitive knowledge-intensive tasks.',
+          'Enterprise knowledge scattered across documents and systems.',
+          'AI proof-of-concepts that never reach production.']},
+ {no:'03',n:'Embedding Agentic Workflow',
+  d:'A forward-deployed engineering team that embeds AI agents into enterprise workflows.',
+  team:['FDE Lead','FDE Solution Architect','Agentic AI Engineer','AI Application Engineer',
+        'AI Data Engineer','Workflow Automation Engineer','AI Evaluation Engineer'],
+  skills:'Workflow discovery, process analysis, agent development, system integration, approval handling and validation.',
+  solves:['Repetitive processes that still take significant manual effort.',
+          'People coordinating tasks across disconnected applications.',
+          'Workflows with multiple steps, approvals and handoffs.',
+          'Manual document processing, extraction and validation.',
+          'Limited integration between systems and business workflows.',
+          'No visibility or control over automated processes.']},
+ {no:'04',n:'Digital Twin Workflow',
+  d:'A forward-deployed engineering team that builds digital representations of physical assets and operations.',
+  team:['FDE Lead','Digital Twin Solution Architect','IoT & Edge AI Engineer','AI/ML Engineer',
+        'AI Data Engineer','AI Application Engineer','AI Platform Engineer','QA / Validation Engineer'],
+  skills:'Asset modelling, IoT integration, telemetry processing, anomaly detection, simulation and data validation.',
+  solves:['No unified visibility into physical assets and operations.',
+          'Device and sensor data spread across multiple systems.',
+          'Equipment issues and anomalies found too late.',
+          'Little ability to simulate real operating conditions.',
+          'Reactive maintenance and poor asset utilization.',
+          'Physical infrastructure disconnected from digital monitoring.']},
+ {no:'05',n:'QA Agentic Workflow',
+  d:'A forward-deployed engineering team that uses AI agents to plan, generate, execute and improve testing.',
+  team:['FDE Lead','QA Solution Architect','Agentic AI Engineer','AI Test Automation Engineer',
+        'AI Evaluation Engineer','Performance Engineer','AI Platform Engineer'],
+  skills:'Requirement analysis, test case generation, UI/API automation, regression testing, defect analysis and release validation.',
+  solves:['Manual testing slowing down releases.',
+          'High effort creating and maintaining test cases.',
+          'Insufficient automated coverage across applications.',
+          'Time-consuming regression after every release.',
+          'Defects found late, in production.',
+          'Testing across web, mobile, API and many environments.',
+          'Validating AI applications for accuracy and safety.']}
+];
+
+const CASES=[
+ {name:'TruSales',t:'A CRM built from scratch, agent-first',
+  p:'A licensed CRM and its enrichment stack, replaced with an in-house platform in a single quarter.',
+  n:[['17 wks','start to platform'],['5,239','tests passing'],['~160K','lines of code']]},
+ {name:'TruIAM',t:'Three identity services rebuilt, nothing downstream changed',
+  p:'Every endpoint kept its exact request and response, so the front end needed no work at all.',
+  n:[['0','production incidents'],['99','endpoints checked'],['9.5 hrs','to stand up the method']]}
+];
+/* the disciplines the catalogue actually staffs, paired seat for paired seat */
+const ROLES=['Architecture','Product','Full-stack','Backend','Frontend','Database','QA',
+  'Test automation','Performance','Security','DevOps','Platform','Cloud','SRE','Data',
+  'Streaming','Analytics','ML','Firmware','Protocol','Device validation','UX research',
+  'Design','Support'];
+const DOMAINS=['Enterprise networking','Telecom','Embedded','IoT','Digital','Identity','Fintech',
+  'Media','Any new domain'];
+/* the full titles do not fit six-across; the panel carries them in full */
+const shortRole = r => r
+  .replace('FDE Solution Architect','FDE Architect')
+  .replace('Digital Twin Solution Architect','Digital Twin Arch')
+  .replace('QA Solution Architect','QA Architect')
+  .replace('AI Platform & MLOps Engineer','AI Platform / MLOps')
+  .replace('Workflow Automation Engineer','Workflow Automation')
+  .replace('AI Test Automation Engineer','AI Test Automation')
+  .replace('QA / Validation Engineer','QA / Validation')
+  .replace('IoT & Edge AI Engineer','IoT & Edge AI')
+  .replace(/\s+Engineer$/,'');
+/* two balanced lines, so a seven-across row still reads */
+const wrapRole = r => {
+  const w=r.split(' ');
+  if(w.length<2) return [r,''];
+  if(w.length===2) return [w[0],w[1]];
+  return [w.slice(0,w.length-1).join(' '), w[w.length-1]];
+};
+const CONTACT='https://www.truminds.com/en/contactUs';
+const TICKER=['5 AI Pods','Forward deployed engineering','Truminds AI Skill Library',
+  'Greenfield and brownfield','Humans approve every real change','AI never merges',
+  'Human accountability for outcomes','Buy an outcome'];
+
+/* ═══════════════════════════════════════════════════════════
+   A SHORT CURTAIN — brand, counter, lift.  Keeps the entry
+   premium without putting anything in front of the hero.
+   ═══════════════════════════════════════════════════════════ */
+(function(){
+  const pre=$('#pre'); if(!pre) return;
+  if(RM){ pre.remove(); heroGo(); return; }
+  document.body.classList.add('lock');
+  const bar=$('#preBar'), num=$('#preN');
+  pre.classList.add('go');
+  const t0=performance.now();
+  (function step(now){
+    const k=Math.min(1,(now-t0)/1050);
+    const v=Math.round((1-Math.pow(1-k,2.4))*100);
+    bar.style.width=v+'%'; num.textContent=v;
+    if(k<1) requestAnimationFrame(step); else out();
+  })(t0);
+  function out(){
+    const inner=$('.pre__in');
+    if(inner){ inner.style.transition='opacity .4s var(--e),transform .65s var(--e)';
+               inner.style.opacity='0'; inner.style.transform='translateY(-24px)'; }
+    setTimeout(()=>{
+      pre.style.transition='transform .9s cubic-bezier(.76,0,.24,1)';
+      pre.style.transform='translateY(-100.5%)';
+      heroGo();
+      setTimeout(()=>{ pre.remove(); document.body.classList.remove('lock');
+        Scroll.sync(); ST.measure(); ST.run(); }, 950);
+    }, 240);
+  }
+})();
+
+function heroGo(){
+  const h=$('.hero'); if(h) setTimeout(()=>h.classList.add('go'), 50);
+  const c=$('#cur'), d=$('#curd');
+  c&&c.classList.add('ready'); d&&d.classList.add('ready');
+  document.body.classList.remove('lock');
+}
+
+/* ═══════════════════════════════════════════════════════════
+   HERO — WEBGL FLOW FIELD (canvas2D fallback)
+   ═══════════════════════════════════════════════════════════ */
+function flowField(cv,opt){
+  opt=opt||{};
+  if(!cv) return;
+  let gl=null;
+  try{ gl = cv.getContext('webgl',{antialias:false,alpha:false,powerPreference:'high-performance'})
+          || cv.getContext('experimental-webgl'); }catch(e){ gl=null; }
+  if(!gl){ cv.style.display='none'; fallback(); return; }
+
+  const VS=`attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
+  const FS=`precision highp float;
+uniform vec2 u_res;uniform float u_t;uniform vec2 u_m;uniform float u_s;
+float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453123);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);
+ return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y);}
+float fbm(vec2 p){float v=0.0,a=0.5;for(int i=0;i<4;i++){v+=a*noise(p);p*=2.03;a*=0.5;}return v;}
+void main(){
+ vec2 uv=gl_FragCoord.xy/u_res.xy;
+ vec2 p=uv;p.x*=u_res.x/u_res.y;
+ float t=u_t*0.045;
+ vec2 q=vec2(fbm(p*1.3+t*0.35),fbm(p*1.3+vec2(5.2,1.3)-t*0.26));
+ vec2 r=vec2(fbm(p*1.3+3.4*q+vec2(1.7,9.2)+t*0.2),fbm(p*1.3+3.4*q+vec2(8.3,2.8)-t*0.17));
+ float f=fbm(p*1.3+3.6*r);
+ vec3 cv0=vec3(0.027,0.031,0.043);
+ vec3 cA=vec3(0.204,0.302,0.631);
+ vec3 cB=vec3(0.369,0.471,0.847);
+ vec3 cC=vec3(0.949,0.353,0.298);
+ vec3 cD=vec3(0.761,0.282,0.431);
+ // ridges only: keep the field mostly void, let colour live in the crests
+ float ridge=smoothstep(\${RLO},0.92,f);
+ float ridge2=smoothstep(\${R2LO},0.98,f);
+ vec3 col=mix(cv0,cA,ridge*0.78);
+ col=mix(col,cB,clamp(q.x*ridge*1.5,0.0,1.0)*0.40);
+ col=mix(col,cD,clamp(r.y*ridge2*1.4,0.0,1.0)*0.30);
+ col=mix(col,cC,clamp(length(r)*ridge2*0.9,0.0,1.0)*0.24);
+ vec2 m=u_m;m.x*=u_res.x/u_res.y;
+ float g=smoothstep(0.52,0.0,distance(p,m));
+ col+=g*0.085*mix(cB,cC,uv.x);
+ float vg=smoothstep(1.15,0.18,distance(uv,vec2(0.5,0.4)));
+ col*=mix(\${VIG},1.0,vg);
+ \${BOT}
+ col*=u_s*\${GAIN};
+ col+=(hash(gl_FragCoord.xy+vec2(u_t))-0.5)*0.014;
+ gl_FragColor=vec4(col,1.0);}`;
+
+  const FSRC = FS
+    .replace('${RLO}',  opt.flat?'0.40':'0.46')
+    .replace('${R2LO}', opt.flat?'0.46':'0.58')
+    .replace('${VIG}',  opt.flat?'0.62':'0.18')
+    .replace('${GAIN}', opt.flat?'1.55':'1.0')
+    .replace('${BOT}',  opt.flat?''
+      :'// keep the lower third dark so the headline always has contrast\n col*=mix(0.34,1.0,smoothstep(0.0,0.62,uv.y));');
+
+  function sh(type,src){ const s=gl.createShader(type); gl.shaderSource(s,src); gl.compileShader(s);
+    if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)) return null; return s; }
+  const vs=sh(gl.VERTEX_SHADER,VS), fs=sh(gl.FRAGMENT_SHADER,FSRC);
+  if(!vs||!fs){ cv.style.display='none'; fallback(); return; }
+  const pr=gl.createProgram(); gl.attachShader(pr,vs); gl.attachShader(pr,fs); gl.linkProgram(pr);
+  if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){ cv.style.display='none'; fallback(); return; }
+  gl.useProgram(pr);
+  const buf=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  const loc=gl.getAttribLocation(pr,'p'); gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  const uRes=gl.getUniformLocation(pr,'u_res'), uT=gl.getUniformLocation(pr,'u_t'),
+        uM=gl.getUniformLocation(pr,'u_m'),   uS=gl.getUniformLocation(pr,'u_s');
+
+  let mx=.5,my=.5,tx=.5,ty=.5,dim=1,vis=true,t0=performance.now();
+  function size(){
+    const d=Math.min(devicePixelRatio||1, TOUCH?1:1.45);
+    const w=Math.max(1,Math.round(cv.clientWidth*d)), h=Math.max(1,Math.round(cv.clientHeight*d));
+    if(cv.width!==w||cv.height!==h){ cv.width=w; cv.height=h; gl.viewport(0,0,w,h); }
+    gl.uniform2f(uRes,cv.width,cv.height);
+  }
+  addEventListener('resize',size,{passive:true}); size();
+  if(!TOUCH) addEventListener('pointermove',e=>{
+    if(opt.localMouse){
+      const r=cv.getBoundingClientRect();
+      tx=(e.clientX-r.left)/r.width; ty=1-(e.clientY-r.top)/r.height;
+    }else{
+      tx=e.clientX/innerWidth; ty=1-e.clientY/innerHeight;
+    }
+  },{passive:true});
+
+  if(opt.dimOn) ST.add($(opt.dimOn), p=>{ dim = 1 - p*0.72; }, 0, 0.35);
+
+  function frame(dt,now){
+    if(!vis) return;
+    mx=lerp(mx,tx,.045); my=lerp(my,ty,.045);
+    gl.uniform1f(uT,(now-t0)/1000);
+    gl.uniform2f(uM,mx,my);
+    gl.uniform1f(uS,Math.max(0,dim));
+    gl.drawArrays(gl.TRIANGLES,0,3);
+  }
+  new IntersectionObserver(es=>es.forEach(e=>{
+    vis=e.isIntersecting;
+    if(vis) Loop.add(frame); else Loop.rm(frame);
+  }),{threshold:0}).observe(cv);
+  gl.uniform1f(uS,1); gl.drawArrays(gl.TRIANGLES,0,3);
+  if(RM) Loop.rm(frame);
+
+  function fallback(){
+    const c=opt.fallback ? $(opt.fallback) : null; if(!c) return;
+    c.style.display='block'; const x=c.getContext('2d');
+    let W,H; const B=[
+      {x:.22,y:.3,r:.5,c:'52,77,161',a:.6,sx:2.1e-4,sy:1.7e-4},
+      {x:.78,y:.18,r:.4,c:'94,120,216',a:.4,sx:-1.6e-4,sy:2.3e-4},
+      {x:.62,y:.8,r:.44,c:'242,90,76',a:.3,sx:1.9e-4,sy:-1.4e-4},
+      {x:.1,y:.84,r:.32,c:'194,72,110',a:.28,sx:-1.3e-4,sy:-2e-4}];
+    function sz(){ const d=Math.min(devicePixelRatio||1,1.5);
+      W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;
+      x.setTransform(1,0,0,1,0,0);x.scale(d,d); }
+    function paint(t){ x.fillStyle='#07080b';x.fillRect(0,0,W,H);
+      const m=Math.max(W,H);
+      B.forEach((b,i)=>{ const ox=Math.sin(t*b.sx*1000+i)*.06, oy=Math.cos(t*b.sy*1000+i*1.7)*.06;
+        const px=(b.x+ox)*W, py=(b.y+oy)*H, r=b.r*m;
+        const g=x.createRadialGradient(px,py,0,px,py,r);
+        g.addColorStop(0,`rgba(${b.c},${b.a})`); g.addColorStop(1,`rgba(${b.c},0)`);
+        x.fillStyle=g;x.beginPath();x.arc(px,py,r,0,6.2832);x.fill(); }); }
+    addEventListener('resize',()=>{sz();paint(performance.now());},{passive:true});
+    sz(); paint(0);
+    if(!RM) Loop.add((dt,now)=>paint(now));
+  }
+}
+
+/* the hero, and the custom-pod card, run the same field */
+flowField($('#gl'),   {dimOn:'.hero', fallback:'#mesh'});
+flowField($('#kcGl'), {localMouse:true, flat:true});
+
+/* ═══════════════════════════════════════════════════════════
+   CURSOR
+   ═══════════════════════════════════════════════════════════ */
+(function(){
+  if(RM || TOUCH) return;
+  const c=$('#cur'), d=$('#curd'), label=$('#curT');
+  let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my;
+  addEventListener('pointermove',e=>{
+    mx=e.clientX; my=e.clientY;
+    d.style.transform=`translate3d(${mx}px,${my}px,0)`;
+  },{passive:true});
+  Loop.add(()=>{ cx=lerp(cx,mx,.17); cy=lerp(cy,my,.17);
+    c.style.transform=`translate3d(${cx}px,${cy}px,0)`; });
+  const HOT='a,button,input,textarea,[data-tilt],.kit,.tc,.tag,.vnode,.pcard';
+  document.addEventListener('pointerover',e=>{
+    const t=e.target.closest('[data-cur]');
+    if(t){ label.textContent=t.dataset.cur; c.classList.add('lbl'); c.classList.remove('lg'); return; }
+    if(e.target.closest(HOT)) c.classList.add('lg');
+  });
+  document.addEventListener('pointerout',e=>{
+    if(e.target.closest('[data-cur]')){ c.classList.remove('lbl'); return; }
+    if(e.target.closest(HOT)) c.classList.remove('lg');
+  });
+})();
+
+/* ═══════════════════════════════════════════════════════════
+   MAGNETIC + TILT + SPOTLIGHT
+   ═══════════════════════════════════════════════════════════ */
+(function(){
+  if(RM||TOUCH) return;
+  $$('[data-mag]').forEach(b=>{
+    let rx=0,ry=0,tx=0,ty=0,on=false;
+    const f=()=>{ rx=lerp(rx,tx,.19); ry=lerp(ry,ty,.19);
+      b.style.transform=`translate3d(${rx}px,${ry}px,0)`;
+      if(Math.abs(rx-tx)<.08 && Math.abs(ry-ty)<.08 && tx===0 && ty===0){ Loop.rm(f); on=false; } };
+    const go=()=>{ if(!on){on=true;Loop.add(f);} };
+    b.addEventListener('pointermove',e=>{ const r=b.getBoundingClientRect();
+      tx=(e.clientX-(r.left+r.width/2))*.3; ty=(e.clientY-(r.top+r.height/2))*.45; go(); });
+    b.addEventListener('pointerleave',()=>{ tx=0;ty=0; go(); });
+  });
+  $$('[data-tilt]').forEach(c=>{
+    c.addEventListener('pointermove',e=>{ const r=c.getBoundingClientRect();
+      const px=(e.clientX-r.left)/r.width-.5, py=(e.clientY-r.top)/r.height-.5;
+      c.style.transition='transform .1s linear';
+      c.style.transform=`perspective(1500px) rotateY(${px*6.5}deg) rotateX(${-py*6.5}deg) translateZ(0)`; });
+    c.addEventListener('pointerleave',()=>{ c.style.transition='transform .85s var(--e)';
+      c.style.transform=''; });
+  });
+  function spot(n){ n.addEventListener('pointermove',e=>{ const r=n.getBoundingClientRect();
+    n.style.setProperty('--mx',(e.clientX-r.left)+'px');
+    n.style.setProperty('--my',(e.clientY-r.top)+'px'); }); }
+  $$('[data-spot]').forEach(spot);
+  const fb=$('#footBig');
+  if(fb) fb.addEventListener('pointermove',e=>{ const r=fb.getBoundingClientRect();
+    fb.style.setProperty('--mx',(e.clientX-r.left)+'px');
+    fb.style.setProperty('--my',(e.clientY-r.top)+'px'); });
+})();
+
+/* ═══════════════════════════════════════════════════════════
+   BUILD DOM
+   ═══════════════════════════════════════════════════════════ */
+TICKER.concat(TICKER).forEach(s=>$('#tickT').appendChild(el('span',null,s)));
+ROLES.concat(ROLES).forEach(s=>$('#mq1').appendChild(el('span','tag',s)));
+DOMAINS.concat(DOMAINS,DOMAINS).forEach(s=>$('#mq2').appendChild(el('span','tag',s)));
+
+/* cases */
+CASES.forEach((c,i)=>{
+  const a=el('article','case');
+  a.style.zIndex=i+1;
+  a.style.top=`calc(var(--nav-h) + 22px + ${i*14}px)`;
+  a.innerHTML=`<div class="case__c">
+    <div class="case__bar"><b>${c.name}</b></div>
+    <div class="case__b">
+      <figure class="case__art" aria-hidden="true">
+        <svg viewBox="0 0 560 360" xmlns="http://www.w3.org/2000/svg" data-par>
+          <defs><linearGradient id="cg${i}" x1="0" y1="0" x2="560" y2="360" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#344da1"/><stop offset=".55" stop-color="#c2486e"/>
+            <stop offset="1" stop-color="#f25a4c"/></linearGradient></defs>
+          <rect width="560" height="360" fill="#f5f6fa"/>${ART(i)}</svg></figure>
+      <div class="case__m">
+        <h3>${c.t}</h3><p>${c.p}</p>
+        <figure class="case__pod" aria-label="The pod that delivered this outcome">
+          <svg viewBox="0 0 520 150" xmlns="http://www.w3.org/2000/svg">${POD(i)}</svg>
+        </figure>
+        <div class="case__n">${c.n.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>
+      </div></div></div>`;
+  $('#cases').appendChild(a);
+});
+function ART(i){
+  const A='#344da1', L='rgba(9,9,11,.09)', G='url(#cg'+i+')';
+  if(i===0){
+    let s=`<path d="M60 150 H500" stroke="${L}" stroke-width="2"/>
+           <path d="M60 150 H500" stroke="${G}" stroke-width="3" stroke-linecap="round"/>`;
+    ['May','Jun','Jul','Aug'].forEach((m,k)=>{ const x=60+k*146.7;
+      s+=`<circle cx="${x}" cy="150" r="7" fill="#fff" stroke="${A}" stroke-width="3"/>
+          <text x="${x}" y="182" font-family="Helvetica,Arial" font-size="17" fill="rgba(9,9,11,.42)"
+            text-anchor="${k===0?'start':k===3?'end':'middle'}">${m}</text>`; });
+    s+=`<text x="500" y="118" font-family="Helvetica,Arial" font-size="19" fill="#c2486e" text-anchor="end">17 weeks</text>`;
+    [['Front end','4,043 tests',236],['Back end','1,196 tests',292]].forEach(([a,b,y])=>{
+      s+=`<path d="M60 ${y-22} H500" stroke="${L}" stroke-width="1.5"/>
+          <text x="60" y="${y}" font-family="Helvetica,Arial" font-size="20" fill="#09090b">${a}</text>
+          <text x="500" y="${y}" font-family="Helvetica,Arial" font-size="19" fill="${A}" text-anchor="end">${b}</text>`; });
+    return s;
+  }
+  if(i===1){
+    let s=`<rect x="60" y="86" width="440" height="52" rx="12" fill="#fff" stroke="${L}"/>
+      <text x="84" y="118" font-family="Helvetica,Arial" font-size="19" fill="#09090b">Front end</text>
+      <text x="476" y="118" font-family="Helvetica,Arial" font-size="17" fill="${A}" text-anchor="end">unchanged</text>
+      <path d="M280 138 V162" stroke="${L}" stroke-width="2"/>
+      <rect x="190" y="162" width="180" height="36" rx="18" fill="${G}"/>
+      <text x="280" y="186" font-family="Helvetica,Arial" font-size="16" fill="#fff" text-anchor="middle">same payloads</text>
+      <path d="M280 198 V222 M130 222 H430 M130 222 V244 M280 222 V244 M430 222 V244" stroke="${L}" stroke-width="2" fill="none"/>`;
+    ['Identity','Database','Identity provider'].forEach((n,k)=>{ const x=60+k*150;
+      s+=`<rect x="${x}" y="244" width="140" height="56" rx="12" fill="#fff" stroke="${L}"/>
+          <text x="${x+70}" y="277" font-family="Helvetica,Arial" font-size="13" fill="#09090b"
+            text-anchor="middle">${n}</text>`; });
+    return s;
+  }
+  return `<rect x="60" y="104" width="190" height="96" rx="12" fill="#fff" stroke="rgba(242,90,76,.4)" stroke-width="2"/>
+    <text x="80" y="132" font-family="Helvetica,Arial" font-size="15" fill="rgba(9,9,11,.42)">today</text>
+    <text x="80" y="162" font-family="Helvetica,Arial" font-size="20" fill="#09090b">Found after</text>
+    <text x="80" y="186" font-family="Helvetica,Arial" font-size="20" fill="#09090b">the build</text>
+    <path d="M268 152 H302" stroke="${A}" stroke-width="3" stroke-linecap="round"/>
+    <path d="M296 144 l8 8 l-8 8" stroke="${A}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="320" y="104" width="190" height="96" rx="12" fill="#fff" stroke="rgba(52,77,161,.45)" stroke-width="2"/>
+    <text x="340" y="132" font-family="Helvetica,Arial" font-size="15" fill="${A}">with the agents</text>
+    <text x="340" y="162" font-family="Helvetica,Arial" font-size="20" fill="#09090b">Found while</text>
+    <text x="340" y="186" font-family="Helvetica,Arial" font-size="20" fill="#09090b">it is cheap</text>
+    <path d="M60 240 H500" stroke="${L}" stroke-width="1.5"/>
+    <text x="60" y="282" font-family="Helvetica,Arial" font-size="30" fill="${A}">221 of 222</text>
+    <text x="60" y="308" font-family="Helvetica,Arial" font-size="16" fill="rgba(9,9,11,.42)">defects would have been caught earlier</text>`;
+}
+
+function POD(i){
+  /* the same roster the pod diagram shows: three people, five agents */
+  const A='#344da1', INK='rgba(9,9,11,.78)', L='rgba(9,9,11,.12)', G='#1f9d63';
+  const F='font-family="Helvetica,Arial"';
+  const items = [['FDE',0],['QA',0],
+                 ['AI Full-stack Agent',1],['AI DevOps Agent',1]];
+  const rest = 8 - items.length;
+  const step  = 520/items.length;
+
+  let s=`<text x="4" y="12" ${F} font-size="11" font-weight="bold" letter-spacing="2"
+      fill="${A}">THE POD</text>
+    <rect x="0" y="26" width="520" height="118" rx="22" fill="#fff"
+      stroke="rgba(52,77,161,.3)" stroke-width="1.5"/>`;
+
+  items.forEach(([role,isAI],j)=>{
+    const cx=step*(j+.5), cy=64, ai=!!isAI;
+    if(ai){
+      s+=`<circle cx="${cx}" cy="${cy}" r="15" fill="#eef7f2"
+          stroke="rgba(31,157,99,.55)" stroke-width="1.4"/>
+        <g transform="translate(${cx} ${cy+1.6}) scale(.66)" fill="none" stroke="${G}"
+           stroke-width="2.2" stroke-linecap="round">
+          <path d="M0 -8.4 V-11.6"/>
+          <circle cx="0" cy="-13" r="1.9" fill="${G}" stroke="none"/>
+          <rect x="-8.6" y="-8.4" width="17.2" height="14.4" rx="4.4"/>
+          <circle cx="-3.4" cy="-1.4" r="1.9" fill="${G}" stroke="none"/>
+          <circle cx="3.4" cy="-1.4" r="1.9" fill="${G}" stroke="none"/>
+          <path d="M-11.4 -2.2 H-8.6 M8.6 -2.2 H11.4"/>
+        </g>`;
+    }else{
+      s+=`<circle cx="${cx}" cy="${cy}" r="15" fill="#fff" stroke="${L}" stroke-width="1.5"/>
+        <g transform="translate(${cx} ${cy})" fill="${INK}">
+          <circle cx="0" cy="-3.8" r="3.4"/>
+          <path d="M-6.3 6.4c0-3.6 2.8-6.1 6.3-6.1s6.3 2.5 6.3 6.1z"/></g>`;
+    }
+    wrapRole(role).forEach((txt,n)=>{
+      if(!txt) return;
+      s+=`<text x="${cx}" y="${cy+30+n*12}" ${F} font-size="10" text-anchor="middle"
+          fill="${ai?'rgba(31,157,99,.95)':'rgba(9,9,11,.52)'}">${txt}</text>`;
+    });
+  });
+  s+=`<text x="260" y="132" ${F} font-size="10" text-anchor="middle"
+      fill="rgba(9,9,11,.38)">+ ${rest} more · Truminds AI Skill Library</text>`;
+  return s;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   THE POD DIAGRAM — renders one kit as an orbiting pod.
+   ═══════════════════════════════════════════════════════════ */
+const Cfg = (function(){
+  const hubN=$('#vHubN'), hubN2=$('#vHubN2');
+  const gLines=$('#vLines'), gPulse=$('#vPulse'), gNodes=$('#vNodes'),
+        gLab=$('#vLabels'), vizBox=$('#viz');
+  if(!gNodes) return { render(){} };
+  const NS='http://www.w3.org/2000/svg';
+  const CX=300, CY=205, R_T=118, R_A=172, MAXT=6, MAXA=6;
+  const fmt=n=>Number.isInteger(n)?String(n):String(+n.toFixed(2));
+  let nodes=[], dirty=false, pulses=[];
+
+  function mk(kind){
+    const line=document.createElementNS(NS,'line');
+    line.setAttribute('stroke', kind==='ai'?'rgba(61,220,151,.32)':'rgba(255,255,255,.17)');
+    line.setAttribute('stroke-width','1');
+    if(kind==='ai') line.setAttribute('stroke-dasharray','3 4');
+    gLines.appendChild(line);
+    const g=document.createElementNS(NS,'g'); g.setAttribute('class','vnode');
+    const hit=document.createElementNS(NS,'circle');
+    hit.setAttribute('r','22'); hit.setAttribute('fill','transparent');
+    let dot;
+    if(kind==='ai'){
+      /* the same bot head used elsewhere, scaled into the node */
+      dot=document.createElementNS(NS,'g');
+      dot.setAttribute('transform','translate(0 2.9) scale(.68)');
+      dot.setAttribute('fill','none');
+      dot.setAttribute('stroke','#3ddc97');
+      dot.setAttribute('stroke-width','2.4');
+      dot.setAttribute('stroke-linecap','round');
+      dot.innerHTML='<path d="M0 -8.4 V-11.6"/>'+
+        '<circle cx="0" cy="-13" r="1.9" fill="#3ddc97" stroke="none"/>'+
+        '<rect x="-8.6" y="-8.4" width="17.2" height="14.4" rx="4.4"/>'+
+        '<circle cx="-3.4" cy="-1.4" r="1.9" fill="#3ddc97" stroke="none"/>'+
+        '<circle cx="3.4" cy="-1.4" r="1.9" fill="#3ddc97" stroke="none"/>'+
+        '<path d="M-11.4 -2.2 H-8.6 M8.6 -2.2 H11.4"/>';
+    } else {
+      dot=document.createElementNS(NS,'g');
+      dot.setAttribute('fill','rgba(255,255,255,.92)');
+      dot.innerHTML='<circle cx="0" cy="-4.4" r="3.9"/>'+
+        '<path d="M-7.1 7.3c0-4.2 3.2-7 7.1-7s7.1 2.8 7.1 7z"/>';
+    }
+    const ring=document.createElementNS(NS,'circle');
+    ring.setAttribute('r','15');
+    ring.setAttribute('fill','none');
+    ring.setAttribute('stroke', kind==='ai'?'rgba(61,220,151,.38)':'rgba(255,255,255,.22)');
+    ring.setAttribute('stroke-width','1');
+    const txt=document.createElementNS(NS,'text');
+    txt.setAttribute('class','vlbl'+(kind==='ai'?' ai':''));
+    txt.setAttribute('text-anchor','middle');
+    g.append(ring,dot,hit,txt); gNodes.appendChild(g);
+    return {kind,g,line,dot,ring,txt,x:CX,y:CY,o:0,s:0,
+            tx:CX,ty:CY,to:0,ts:0,ox:CX,oy:CY,name:''};
+  }
+  for(let i=0;i<MAXT;i++) nodes.push(mk('team'));
+  for(let i=0;i<MAXA;i++) nodes.push(mk('ai'));
+
+  let spin=0, running=false, inView=true;
+  /* one node, written out at its current position */
+  function place(n){
+    n.g.setAttribute('transform','translate('+n.x.toFixed(1)+' '+n.y.toFixed(1)+') scale('+n.s.toFixed(3)+')');
+    n.g.setAttribute('opacity',n.o.toFixed(3));
+    n.g.style.pointerEvents = n.o>.5 ? 'auto':'none';
+    n.line.setAttribute('x1',n.ox.toFixed(1)); n.line.setAttribute('y1',n.oy.toFixed(1));
+    n.line.setAttribute('x2',n.x.toFixed(1)); n.line.setAttribute('y2',n.y.toFixed(1));
+    n.line.setAttribute('opacity',(n.o*.9).toFixed(3));
+  }
+  /* the diagram is static, so draw it once rather than leaning on the
+     animation loop to walk the nodes out from the centre */
+  function settle(){
+    nodes.forEach(n=>{ n.x=n.tx; n.y=n.ty; n.o=n.to; n.s=n.ts; place(n); });
+  }
+  function frame(dt){
+    spin += dt*0.00018;
+    let moving=false;
+    nodes.forEach(n=>{
+      n.x=lerp(n.x,n.tx,.11); n.y=lerp(n.y,n.ty,.11);
+      n.o=lerp(n.o,n.to,.13); n.s=lerp(n.s,n.ts,.13);
+      if(Math.abs(n.x-n.tx)>.2||Math.abs(n.y-n.ty)>.2||Math.abs(n.o-n.to)>.004) moving=true;
+      place(n);
+    });
+
+    pulses.forEach(p=>{
+      p.t += dt*0.00055*p.sp; if(p.t>1) p.t -= 1;
+      const n=nodes[p.n], e=0.18 + p.t*0.82;
+      p.c.setAttribute('cx', lerp(CX,n.x,e).toFixed(1));
+      p.c.setAttribute('cy', lerp(CY,n.y,e).toFixed(1));
+      p.c.setAttribute('opacity', (Math.sin(p.t*Math.PI)*0.9*n.o).toFixed(3));
+    });
+    if(!moving && !dirty && !pulses.length){ Loop.rm(frame); running=false; }
+  }
+  function kick(){ if(!running && inView && !RM){ running=true; Loop.add(frame); } }
+  if(vizBox) new IntersectionObserver(es=>es.forEach(e=>{
+    inView=e.isIntersecting;
+    if(inView) kick(); else { Loop.rm(frame); running=false; }
+  }),{threshold:0}).observe(vizBox);
+
+  function buildPulses(k){
+    gPulse.innerHTML=''; pulses=[];
+    return;   /* the pod diagram holds still */
+    for(let i=0;i<Math.min(5,k.team.length);i++){
+      const c=document.createElementNS(NS,'circle');
+      c.setAttribute('r','2.6'); c.setAttribute('fill','#5e78d8'); c.setAttribute('opacity','0');
+      gPulse.appendChild(c); pulses.push({c,n:i,t:Math.random(),sp:.7+Math.random()*.7});
+    }
+    k.ai.forEach((_,i)=>{
+      const c=document.createElementNS(NS,'circle');
+      c.setAttribute('r','2.2'); c.setAttribute('fill','#3ddc97'); c.setAttribute('opacity','0');
+      gPulse.appendChild(c); pulses.push({c,n:MAXT+i,t:Math.random(),sp:.9+Math.random()*.6});
+    });
+  }
+  function short(x){
+    return x.replace(/Solution Architect/,'Architecture')
+            .replace(/Engineers?/,'Eng')
+            .replace(/Forward Deployed Eng/,'FDE').replace(/Designers?/,'Design')
+            .replace(/Business Analyst/,'BA').replace(/Solution /,'')
+            .replace(/AI Full-Stack Eng/,'AI Full-Stack');
+  }
+  /* the diagram shows one representative pod and stays put — it used to be
+     redrawn by whatever kit the chooser was hovering, three sections away.
+     Each spoke carries one augmented seat: the specialist and the AI agent
+     side by side, same size, with both names written out — no hover needed. */
+  /* One pod, six specialists, one AI SDLC Agent working across all of them.
+     The agent rides an orbit around the pod rather than wiring into each
+     seat — six dashed spokes through the middle were unreadable. */
+  /* three people and five agents.  0 = person, 1 = AI agent. */
+  const ROSTER=[
+    ['FDE','1 FTE',0],
+    ['DevOps','0.5 FTE',0],
+    ['QA','0.5 FTE',0],
+    ['AI Full-stack Agent','1',1],
+    ['AI DevOps Agent','1',1],
+    ['AI Developer','1',1],
+    ['AI Tester Agent','1',1],
+    ['AI Automation Agent','1',1]
+  ];
+  const TOTAL='2 FTE', TOTAL2='5 AGENTS';
+
+  function render(){
+    const N=ROSTER.length;
+    if(hubN) hubN.textContent=TOTAL;
+    if(hubN2) hubN2.textContent=TOTAL2;
+    gLab.innerHTML='';
+    let h=0, g=0;                     /* people fill the team nodes, agents the ai ones */
+    const used=new Set();
+    ROSTER.forEach((row,i)=>{
+      const [role,fte,isAI]=row;
+      const idx = isAI ? MAXT+(g++) : (h++);
+      if(isAI ? g>MAXA : h>MAXT) return;
+      used.add(idx);
+      const n=nodes[idx];
+      const a=-Math.PI/2+(i/N)*Math.PI*2, c=Math.cos(a), sn=Math.sin(a);
+      n.tx=CX+c*R_T; n.ty=CY+sn*R_T*0.82;
+      n.ox=CX; n.oy=CY;
+      n.to=1; n.ts=1; n.name=role;
+      n.txt.textContent='';
+      const side = Math.abs(c)>.3;
+      const anc  = side ? (c>0?'start':'end') : 'middle';
+      const lx   = n.tx + (side ? (c>0?26:-26) : 0);
+      const ly   = side ? (fte? n.ty-3 : n.ty+4) : (sn<0 ? n.ty-44 : n.ty+36);
+      const rows = fte ? [[role,isAI?'vlbl ai':'vlbl',0],[fte,'vfte',13]]
+                       : [[role,'vlbl ai',0]];
+      rows.forEach(([txt,cls,dy])=>{
+        const t=document.createElementNS(NS,'text');
+        t.setAttribute('class',cls);
+        t.setAttribute('text-anchor',anc);
+        t.setAttribute('x',lx.toFixed(1));
+        t.setAttribute('y',(ly+dy).toFixed(1));
+        t.textContent=txt;
+        gLab.appendChild(t);
+      });
+    });
+    nodes.forEach((n,idx)=>{ if(used.has(idx)) return;
+      n.to=0; n.ts=.3; n.tx=CX; n.ty=CY; n.ox=CX; n.oy=CY; n.txt.textContent=''; });
+    settle();
+  }
+  render();
+  return { render };
+})();
+
+/* ═══════════════════════════════════════════════════════════
+   WHO OWNS WHAT — the split is the same whatever the discipline
+   ═══════════════════════════════════════════════════════════ */
+(function(){
+  const box=$('#ownChips'); if(!box) return;
+  /* every discipline the catalogue staffs, named once */
+  const seen=new Set();
+  PODS.forEach(k=>k.team.forEach(r=>seen.add(r)));
+  const roles=[...seen];
+  /* two copies so the loop is seamless at -50% */
+  const track=el('div','ow__track');
+  roles.concat(roles).forEach(n=>track.appendChild(el('span','ow__chip',n)));
+  box.appendChild(track);
+})();
+
+/* ═══════════════════════════════════════════════════════════
+   THE CHOOSER — the five pods, each opened out into its team,
+   what it solves and the skills behind it.
+   ═══════════════════════════════════════════════════════════ */
+
+(function(){
+  const list=$('#chList'), q=$('#chQ'),
+        dels=$('#chDels'), kick=$('#chKick'), shortp=$('#chShort'),
+        panel=$('.ch__panel'),
+        go=$('#chGo'), box=$('.chooser'), custom=$('#chCustom');
+  if(!list||!q) return;
+  let cur=-1;
+  const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+
+  const solveList=k=>'<h4>It solves</h4><ul>'+
+    k.solves.slice(0,3).map(d=>'<li>'+esc(d)+'</li>').join('')+'</ul>';
+
+  PODS.forEach((k,i)=>{
+    const item=el('div','ch__item');
+    const b=el('button','ch__o'); b.type='button'; b.dataset.i=i;
+    b.setAttribute('role','option');
+    b.setAttribute('aria-selected', i===0?'true':'false');
+    b.innerHTML='<u>'+k.no+'</u><b>'+esc(k.n)+'</b>'+
+      '<s>'+esc(k.d)+'</s>';
+    const d=el('div','ch__d');
+    d.innerHTML=
+      '<p class="ch__short">'+esc(k.d)+'</p>'+
+      '<div class="ch__dels">'+solveList(k)+'</div>'+
+      '<p class="ch__lib"><b>Truminds AI Skill Library</b> '+esc(k.skills)+'</p>'+
+      '<button class="ch__dgo" type="button" data-go="'+i+'">Start with this pod'+
+        '<svg viewBox="0 0 12 12" fill="none" width="11" height="11" aria-hidden="true">'+
+        '<path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5" stroke="currentColor" stroke-width="1.8" '+
+        'stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
+    item.append(b,d);
+    list.appendChild(item);
+  });
+
+  const lib=$('#chLib');
+  const panes=[kick,q,shortp,dels,lib];
+  function paint(i){
+    const k=PODS[i];
+    kick.textContent='POD '+k.no;
+    q.textContent=k.n;
+    shortp.textContent=k.d;
+    dels.innerHTML=solveList(k);
+    lib.innerHTML='<b>Truminds AI Skill Library</b> '+esc(k.skills);
+    if(!RM) panes.forEach(n=>{ if(!n) return; n.style.animation='none';
+      void n.offsetWidth; n.style.animation=''; });
+  }
+  function show(i){
+    if(i===cur) return;
+    cur=i;
+    paint(i);
+    $$('.ch__o',list).forEach((b,n)=>{
+      b.setAttribute('aria-selected', n===i?'true':'false');
+      b.setAttribute('aria-expanded', n===i?'true':'false');
+    });
+  }
+
+  list.addEventListener('click',e=>{
+    const g=e.target.closest('[data-go]'); if(g){ take(+g.dataset.go); return; }
+    const b=e.target.closest('.ch__o'); if(!b) return;
+    const i=+b.dataset.i;
+    if(TOUCH && i===cur){ cur=-1; b.setAttribute('aria-selected','false');
+      b.setAttribute('aria-expanded','false'); return; }
+    show(i);
+    if(TOUCH) requestAnimationFrame(()=>{
+      const r=b.getBoundingClientRect();
+      if(r.top<70) Scroll.to(r.top+scrollY-80);
+    });
+  });
+  let hoverT=0;
+  if(!TOUCH){
+    list.addEventListener('pointerover',e=>{
+      const b=e.target.closest('.ch__o'); if(!b) return;
+      clearTimeout(hoverT);
+      const i=+b.dataset.i;
+      hoverT=setTimeout(()=>show(i),55);
+    });
+    list.addEventListener('pointerleave',()=>clearTimeout(hoverT));
+  }
+  list.addEventListener('keydown',e=>{
+    let n=null;
+    if(e.key==='ArrowDown') n=(cur+1)%PODS.length;
+    else if(e.key==='ArrowUp') n=(cur-1+PODS.length)%PODS.length;
+    else if(e.key==='Home') n=0; else if(e.key==='End') n=PODS.length-1;
+    if(n===null) return;
+    e.preventDefault(); $$('.ch__o',list)[n].focus(); show(n);
+  });
+  list.addEventListener('focusin',e=>{
+    const b=e.target.closest('.ch__o'); if(b) show(+b.dataset.i);
+  });
+
+  /* the brief now lives on truminds.com, so every pod CTA leaves for it */
+  function take(){ open(CONTACT,'_blank','noopener'); }
+  go.addEventListener('click',()=>take(cur));
+  custom && custom.addEventListener('click',()=>take(null));
+
+  /* Kits have different numbers of seats, so the panel changed height as you
+     hovered.  The list rows are 1fr of the same grid row, so they changed
+     height too — which slid the next row under the cursor, which selected it,
+     which resized again.  That is the dance between 07 and 08.  Reserve the
+     tallest kit's height once and nothing moves again. */
+  function sizePanel(){
+    if(!panel || getComputedStyle(panel).display==='none'){ return; }
+    const keep=cur;
+    panel.style.minHeight='0px';
+    panel.style.height='auto';
+    let max=0;
+    for(let i=0;i<PODS.length;i++){ paint(i); max=Math.max(max,panel.scrollHeight); }
+    panel.style.height='';
+    panel.style.minHeight=(Math.ceil(max)+1)+'px';   /* +1 kills a sub-pixel wobble */
+    paint(keep<0?0:keep);
+  }
+
+  show(0);
+  sizePanel();
+  if(document.fonts) document.fonts.ready.then(sizePanel);
+  let szT=0;
+  addEventListener('resize',()=>{ clearTimeout(szT);
+    szT=setTimeout(()=>{ if(panel) panel.style.minHeight='0px'; sizePanel(); },180); },
+    {passive:true});
+})();
+
+/* ═══════════════════════════════════════════════════════════
+   THE SHIFT — six people you coordinate into an outcome, or one
+   pod of people and AI agents that delivers it.
+   ═══════════════════════════════════════════════════════════ */
+(function(){
+  const NS='http://www.w3.org/2000/svg';
+  const gL=$('#swL'), gL2=$('#swL2'), gLn=$('#swLn'), gLp=$('#swLp'),
+        gRn=$('#swRn'), gRp=$('#swRp');
+  if(!gL||!gLn||!gRn) return;
+  const mk=(t,a)=>{const n=document.createElementNS(NS,t);
+    for(const k in a) n.setAttribute(k,a[k]); return n;};
+
+  /* ── glyphs ── */
+  function person(x,y,cls,sc){
+    const k=sc||1;
+    const g=mk('g',{transform:`translate(${x} ${y}) scale(${k})`,class:'sw__ic'+(cls||'')});
+    g.appendChild(mk('circle',{cx:0,cy:-6,r:4.6}));
+    g.appendChild(mk('path',{d:'M-8.4 8.6c0-4.9 3.7-8.2 8.4-8.2s8.4 3.3 8.4 8.2z'}));
+    return g;
+  }
+  function agent(x,y,sc){
+    /* a bot head — reads as "AI" without needing the letters */
+    const C='#3ddc97', k=sc||1;
+    const g=mk('g',{transform:`translate(${x} ${y+4.2*k}) scale(${k})`,
+      class:'sw__ic sw__ic--ai'});
+    g.appendChild(mk('path',{d:'M0 -8.4 V-11.6',stroke:C,'stroke-width':1.5,'stroke-linecap':'round'}));
+    g.appendChild(mk('circle',{cx:0,cy:-12.8,r:1.7,fill:C}));
+    g.appendChild(mk('rect',{x:-8.6,y:-8.4,width:17.2,height:14.4,rx:4.4,
+      fill:'none',stroke:C,'stroke-width':1.5}));
+    g.appendChild(mk('circle',{cx:-3.4,cy:-1.4,r:1.7,fill:C}));
+    g.appendChild(mk('circle',{cx:3.4,cy:-1.4,r:1.7,fill:C}));
+    g.appendChild(mk('path',{d:'M-11.4 -2.2 H-8.6 M8.6 -2.2 H11.4',
+      stroke:C,'stroke-width':1.5,'stroke-linecap':'round'}));
+    return g;
+  }
+
+  /* ── left: You -> six people -> you assemble the outcome ── */
+  const LX=[58,138,218,298,378,458], LY=236, HX=260, HY=72, OY=318;
+  LX.forEach(x=>{
+    gL.appendChild(mk('path',{d:`M${HX} ${HY} C ${HX} ${HY+78}, ${x} ${LY-92}, ${x} ${LY-26}`}));
+    /* and back down again — this is the coordination you are paying for */
+    gL2.appendChild(mk('path',{d:`M${x} ${LY+26} C ${x} ${LY+62}, ${HX} ${OY-62}, ${HX} ${OY}`}));
+    gLn.appendChild(mk('circle',{cx:x,cy:LY,r:21,fill:'none',
+      stroke:'rgba(255,255,255,.18)','stroke-width':1}));
+    gLn.appendChild(person(x,LY));
+  });
+
+  /* ── right: the pod — three people, two AI agents ── */
+  /* the same roster the pod diagram shows, so the two agree */
+  /* the same pod the diagram above shows: three people, five agents, one row */
+  const SEATS=[['FDE',0],['DevOps',0],['QA',0],
+               ['AI Full-stack Agent',1],['AI DevOps Agent',1],['AI Developer',1],
+               ['AI Tester Agent',1],['AI Automation Agent',1]];
+  const BX=4, BW=512, RY=196, STEP=BW/SEATS.length, R=12;
+  SEATS.forEach(([role,ai],i)=>{
+    const cx=BX+STEP*(i+0.5);
+    gRn.appendChild(mk('circle',{cx,cy:RY,r:R,
+      fill: ai?'rgba(61,220,151,.14)':'none',
+      stroke: ai?'rgba(61,220,151,.75)':'rgba(255,255,255,.26)','stroke-width':1.2}));
+    gRn.appendChild(ai ? agent(cx,RY,0.68) : person(cx,RY,null,0.72));
+    wrapRole(role).forEach((txt,n)=>{
+      if(!txt) return;
+      const t=mk('text',{x:cx,y:RY+27+n*11,'text-anchor':'middle',
+        class:'sw__nl'+(ai?' sw__nl--ai':'')});
+      t.textContent=txt; gRn.appendChild(t);
+    });
+  });
+
+  /* ── pulses ── */
+  const LP=LX.map(x=>({el:mk('circle',{r:3,fill:'#fff',opacity:0}),
+                       x, t:Math.random(), sp:.55+Math.random()*.9}));
+  LP.forEach(p=>gLp.appendChild(p.el));
+  const RP={el:mk('circle',{r:3.4,fill:'#5e78d8',opacity:0}), t:0};
+  gRp.appendChild(RP.el);
+
+  function bez(t,x){
+    const p0=[HX,HY], p1=[HX,HY+78], p2=[x,LY-92], p3=[x,LY-26], u=1-t;
+    return [u*u*u*p0[0]+3*u*u*t*p1[0]+3*u*t*t*p2[0]+t*t*t*p3[0],
+            u*u*u*p0[1]+3*u*u*t*p1[1]+3*u*t*t*p2[1]+t*t*t*p3[1]];
+  }
+  function frame(dt){
+    LP.forEach(p=>{
+      p.t+=dt*0.00042*p.sp; if(p.t>1) p.t-=1;
+      const [x,y]=bez(p.t,p.x);
+      p.el.setAttribute('cx',x.toFixed(1)); p.el.setAttribute('cy',y.toFixed(1));
+      p.el.setAttribute('opacity',(Math.sin(p.t*Math.PI)*0.85).toFixed(2));
+    });
+    RP.t+=dt*0.00034; if(RP.t>1) RP.t-=1;
+    const t=RP.t, y = t<.5 ? 72+(t/.5)*78 : 274+((t-.5)/.5)*44;
+    RP.el.setAttribute('cx',260); RP.el.setAttribute('cy',y.toFixed(1));
+    RP.el.setAttribute('opacity',(Math.sin(t*Math.PI*2)*0.5+0.5).toFixed(2));
+  }
+  if(RM) return;
+  let live=false;
+  new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting && !live){ live=true; Loop.add(frame); }
+    else if(!e.isIntersecting && live){ live=false; Loop.rm(frame); }
+  }),{threshold:0}).observe($('#shift'));
+})();
+
+/* ═══════════════════════════════════════════════════════════
+   THE FIELD — a flowing mesh gradient behind the statement.
+   Domain-warped fbm in WebGL, light palette, always moving.
+   Falls back to drifting radial gradients on canvas 2D.
+   ═══════════════════════════════════════════════════════════ */
+(function(){
+  const cv=$('#morphC'), sec=$('#morph');
+  if(!cv||!sec) return;
+
+  let gl=null;
+  try{ gl = cv.getContext('webgl',{antialias:false,alpha:true})
+          || cv.getContext('experimental-webgl'); }catch(e){ gl=null; }
+  if(!gl){ fallback(); return; }
+
+  const VS='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  const FS=`precision highp float;
+uniform vec2 u_res;uniform float u_t;uniform vec2 u_m;
+float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453123);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);
+ return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y);}
+float fbm(vec2 p){float v=0.0,a=0.5;for(int i=0;i<4;i++){v+=a*noise(p);p*=2.02;a*=0.5;}return v;}
+void main(){
+ vec2 uv=gl_FragCoord.xy/u_res.xy;
+ vec2 p=uv;p.x*=u_res.x/u_res.y;
+ float t=u_t*0.030;
+ vec2 q=vec2(fbm(p*1.05+t*0.30),fbm(p*1.05+vec2(4.2,1.3)-t*0.23));
+ vec2 r=vec2(fbm(p*1.05+2.6*q+vec2(1.7,9.2)+t*0.19),
+             fbm(p*1.05+2.6*q+vec2(8.3,2.8)-t*0.16));
+ float f=fbm(p*1.05+2.9*r);
+ vec3 base=vec3(0.027,0.031,0.043);
+ vec3 cA=vec3(0.369,0.471,0.847);
+ vec3 cB=vec3(0.761,0.282,0.431);
+ vec3 cC=vec3(0.949,0.353,0.298);
+ vec3 cD=vec3(0.204,0.302,0.631);
+ vec3 col=base;
+ /* colour lives only in the crests, so most of the field stays near-white */
+ vec3 cV=vec3(0.380,0.235,0.655);          /* violet, the dominant cast */
+ col=mix(col,cD,smoothstep(0.38,0.94,f)*0.74);
+ col=mix(col,cV,smoothstep(0.46,0.98,q.x*1.5)*0.52);
+ col=mix(col,cA,smoothstep(0.54,1.00,r.y*1.6)*0.34);
+ col=mix(col,cB,smoothstep(0.66,1.08,length(r)*0.95)*0.16);
+ col=mix(col,cC,smoothstep(0.80,1.14,f*1.2)*0.08);
+ /* a soft bloom under the cursor */
+ vec2 m=u_m;m.x*=u_res.x/u_res.y;
+ col=mix(col,cV,smoothstep(0.50,0.0,distance(p,m))*0.12);
+ col=mix(base,col,0.80);
+ float v=smoothstep(1.40,0.26,distance(uv,vec2(0.5,0.5)));
+ col=mix(base,col,0.05+v*0.95);
+ col+=(hash(gl_FragCoord.xy+vec2(u_t))-0.5)*0.008;
+ gl_FragColor=vec4(col,1.0);}`;
+
+  function sh(ty,src){ const o=gl.createShader(ty); gl.shaderSource(o,src); gl.compileShader(o);
+    return gl.getShaderParameter(o,gl.COMPILE_STATUS)?o:null; }
+  const vs=sh(gl.VERTEX_SHADER,VS), fs=sh(gl.FRAGMENT_SHADER,FS);
+  if(!vs||!fs){ fallback(); return; }
+  const pr=gl.createProgram(); gl.attachShader(pr,vs); gl.attachShader(pr,fs); gl.linkProgram(pr);
+  if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){ fallback(); return; }
+  gl.useProgram(pr);
+  const buf=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  const loc=gl.getAttribLocation(pr,'p'); gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  const uRes=gl.getUniformLocation(pr,'u_res'), uT=gl.getUniformLocation(pr,'u_t'),
+        uM=gl.getUniformLocation(pr,'u_m');
+  let mx=.5,my=.5,tx=.5,ty=.5,t0=performance.now(),vis=true;
+  function size(){
+    const d=Math.min(devicePixelRatio||1, TOUCH?1:1.4);
+    const w=Math.max(1,Math.round(cv.clientWidth*d)), h=Math.max(1,Math.round(cv.clientHeight*d));
+    if(cv.width!==w||cv.height!==h){ cv.width=w; cv.height=h; gl.viewport(0,0,w,h); }
+    gl.uniform2f(uRes,cv.width,cv.height);
+  }
+  addEventListener('resize',size,{passive:true}); size();
+  if(!TOUCH) sec.addEventListener('pointermove',e=>{
+    const r=sec.getBoundingClientRect();
+    tx=(e.clientX-r.left)/r.width; ty=1-(e.clientY-r.top)/r.height;
+  },{passive:true});
+  function frame(dt,now){
+    if(!vis) return;
+    mx=lerp(mx,tx,.04); my=lerp(my,ty,.04);
+    gl.uniform1f(uT,(now-t0)/1000);
+    gl.uniform2f(uM,mx,my);
+    gl.drawArrays(gl.TRIANGLES,0,3);
+  }
+  gl.uniform1f(uT,0); gl.uniform2f(uM,.5,.5); gl.drawArrays(gl.TRIANGLES,0,3);
+  if(!RM) new IntersectionObserver(es=>es.forEach(e=>{
+    vis=e.isIntersecting;
+    if(vis) Loop.add(frame); else Loop.rm(frame);
+  }),{threshold:0}).observe(cv);
+
+  /* ── canvas 2D fallback: big drifting colour masses ── */
+  function fallback(){
+    const x=cv.getContext('2d'); if(!x) return;
+    let W=0,H=0;
+    const B=[{c:'97,60,167', a:.40,r:.58,sx:1.9e-4,sy:1.4e-4,x:.28,y:.34},
+             {c:'52,77,161', a:.34,r:.50,sx:-1.5e-4,sy:2.1e-4,x:.74,y:.26},
+             {c:'97,60,167', a:.22,r:.52,sx:1.7e-4,sy:-1.3e-4,x:.64,y:.72},
+             {c:'194,72,110',a:.14,r:.46,sx:-1.2e-4,sy:-1.8e-4,x:.22,y:.78}];
+    function size2(){ const d=Math.min(devicePixelRatio||1,1.4);
+      W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;
+      x.setTransform(1,0,0,1,0,0);x.scale(d,d); }
+    function paint(t){
+      x.fillStyle='#07080b'; x.fillRect(0,0,W,H);
+      const m=Math.max(W,H);
+      B.forEach((b,i)=>{
+        const px=(b.x+Math.sin(t*b.sx+i)*0.10)*W, py=(b.y+Math.cos(t*b.sy+i*1.7)*0.10)*H;
+        const g=x.createRadialGradient(px,py,0,px,py,b.r*m);
+        g.addColorStop(0,'rgba('+b.c+','+b.a+')'); g.addColorStop(1,'rgba('+b.c+',0)');
+        x.fillStyle=g; x.beginPath(); x.arc(px,py,b.r*m,0,6.2832); x.fill();
+      });
+    }
+    addEventListener('resize',()=>{size2();paint(performance.now());},{passive:true});
+    size2(); paint(0);
+    if(!RM) Loop.add((dt,now)=>paint(now));
+  }
+})();
+
+/* ═══════════════════════════════════════════════════════════
+   MARQUEES — autoplay + velocity + drag
+   ═══════════════════════════════════════════════════════════ */
+(function(){
+  if(RM) return;
+  const lanes=[
+    {n:$('#tickT'), box:$('#tick'),      sp:.048, dir:1},
+    {n:$('#mq1'),   box:$('#reachBox'),  sp:.038, dir:1},
+    {n:$('#mq2'),   box:$('#reachBox'),  sp:.038, dir:-1}
+  ].filter(l=>l.n && l.box);
+  lanes.forEach(l=>{ l.x=0; l.w=0; });
+  let vel=0, lastY=scrollY;
+  addEventListener('scroll',()=>{ vel=Math.min(3.4,Math.abs(scrollY-lastY)*.075); lastY=scrollY; },{passive:true});
+
+  /* drag */
+  const groups=new Map();
+  lanes.forEach(l=>{ if(!groups.has(l.box)) groups.set(l.box,[]); groups.get(l.box).push(l); });
+  groups.forEach((ls,box)=>{
+    let down=false, sx=0, moved=0;
+    /* a drag inside a row of text is a text selection unless we say otherwise */
+    box.addEventListener('dragstart',e=>e.preventDefault());
+    box.addEventListener('selectstart',e=>{ if(down) e.preventDefault(); });
+    box.addEventListener('pointerdown',e=>{ down=true; moved=0; sx=e.clientX;
+      e.preventDefault();
+      box.classList.add('drag'); box.setPointerCapture(e.pointerId); });
+    box.addEventListener('pointermove',e=>{ if(!down) return;
+      const d=e.clientX-sx; sx=e.clientX; moved+=Math.abs(d);
+      ls.forEach(l=>{ l.x+=d; }); });
+    const up=e=>{ if(!down) return; down=false; box.classList.remove('drag');
+      try{ box.releasePointerCapture(e.pointerId); }catch(_){} };
+    box.addEventListener('pointerup',up); box.addEventListener('pointercancel',up);
+  });
+
+  function measure(){ lanes.forEach(l=>{ l.w = l.n.scrollWidth/2 || 1; }); }
+  addEventListener('resize',measure,{passive:true});
+  if(document.fonts) document.fonts.ready.then(measure);
+  measure(); setTimeout(measure,400);
+
+  Loop.add(dt=>{
+    vel=lerp(vel,0,.05);
+    lanes.forEach(l=>{
+      if(!l.w) return;
+      l.x -= l.dir*(l.sp+vel*.11)*dt;
+      while(l.x <= -l.w) l.x += l.w;
+      while(l.x > 0)     l.x -= l.w;
+      l.n.style.transform=`translate3d(${l.x.toFixed(2)}px,0,0)`;
+    });
+  });
+})();
+
+/* ═══════════════════════════════════════════════════════════
+   CASE STACK · PARALLAX · SKEW · PROGRESS
+   ═══════════════════════════════════════════════════════════ */
+(function(){
+  const prog=$('#prog');
+  const cards=$$('.case');
+  if(!RM) cards.forEach((c,i)=>{
+    if(i===cards.length-1) return;
+    ST.add(cards[i+1], p=>{
+      const d=clamp(p*1.25,0,1);
+      c.style.transform=`scale(${(1-d*.065).toFixed(4)}) translate3d(0,${(-d*12).toFixed(1)}px,0)`;
+      c.style.filter=`brightness(${(1-d*.12).toFixed(3)})`;
+    }, 1, .55);
+  });
+
+  if(!RM) $$('[data-par]').forEach(n=>{
+    ST.add(n.closest('.case__art')||n, p=>{
+      n.style.transform=`translate3d(0,${((p-.5)*34).toFixed(1)}px,0) scale(1.08)`;
+    }, 1, 0);
+  });
+
+  let lastRun=-1e9;
+  Loop.add(()=>{
+    const y=Scroll.y;
+    if(Math.abs(y-lastRun) < .4) return;      // nothing moved — skip the pass
+    lastRun=y;
+    const h=document.documentElement.scrollHeight-innerHeight;
+    prog.style.transform=`scaleX(${h>0?clamp(y/h,0,1).toFixed(4):0})`;
+    ST.run();
+  });
+})();
+
+/* ═══════════════════════════════════════════════════════════
+   NAV · RAIL · SHEET · ANCHORS
+   ═══════════════════════════════════════════════════════════ */
+(function(){
+  const nav=$('#nav'), burger=$('#burger'), sheet=$('#sheet'),
+        navl=$('#navl'), pip=$('#pip');
+  let lastY=scrollY, open=false;
+
+  /* the nav sits over whatever is behind it — invert when that is light */
+  const lights=$$('.zone-l');
+  let wasLight=null;
+  Loop.add(()=>{
+    const y=Scroll.y, d=y-lastY;
+    if(Math.abs(d)>5){ nav.classList.toggle('hide', y>240 && d>0 && !open); lastY=y; }
+    const probe=(parseFloat(getComputedStyle(document.documentElement)
+      .getPropertyValue('--nav-h'))||66)*0.5 + 10;
+    let light=false;
+    for(const el of lights){
+      const r=el.getBoundingClientRect();
+      if(r.top<=probe && r.bottom>probe){ light=true; break; }
+    }
+    if(light!==wasLight){ wasLight=light; document.body.classList.toggle('on-light',light); }
+  });
+
+  function setSheet(v){
+    open=v; sheet.classList.toggle('on',v);
+    sheet.setAttribute('aria-hidden', v?'false':'true');
+    burger.classList.toggle('on',v);
+    burger.setAttribute('aria-expanded', v?'true':'false');
+    burger.setAttribute('aria-label', v?'Close menu':'Open menu');
+    document.body.classList.toggle('lock',v);
+    $$('a>span',sheet).forEach((s,i)=> s.style.transitionDelay = v ? (.1+i*.055)+'s' : '0s');
+    if(!v) burger.focus();
+  }
+  burger.addEventListener('click',()=>setSheet(!open));
+  sheet.addEventListener('click',e=>{ if(e.target.closest('a')) setSheet(false); });
+  addEventListener('keydown',e=>{ if(e.key==='Escape' && open) setSheet(false); });
+
+  /* pip */
+  const links=$$('a',navl);
+  function pipTo(a){ if(!a){ pip.style.opacity='0'; return; }
+    pip.style.opacity='1'; pip.style.width=a.offsetWidth+'px';
+    pip.style.transform=`translate3d(${a.offsetLeft-5}px,0,0)`; }
+  links.forEach(a=>a.addEventListener('pointerenter',()=>pipTo(a)));
+  navl.addEventListener('pointerleave',()=>pipTo(links.find(a=>a.hasAttribute('aria-current'))));
+
+  /* scroll spy.  The old IntersectionObserver only ever reacted to a section
+     ENTERING the band, so whatever was last seen stayed lit — including back
+     at the hero, where nothing should be.  It also still listed sections that
+     no longer exist and had never listed #pod. */
+  const SECT=['pod','shift','configure','owns','work'];
+  const nodes=SECT.map(id=>document.getElementById(id)).filter(Boolean);
+  let curId=null;
+  function spy(){
+    const mid=innerHeight*0.42;
+    let id=null;
+    for(const n of nodes){
+      const r=n.getBoundingClientRect();
+      if(r.top<=mid && r.bottom>mid){ id=n.id; break; }
+    }
+    if(id===curId) return;
+    curId=id;
+    links.forEach(a=>{
+      const m = id && a.getAttribute('href')==='#'+id;
+      m ? a.setAttribute('aria-current','true') : a.removeAttribute('aria-current');
+    });
+    pipTo(id ? links.find(a=>a.getAttribute('href')==='#'+id) : null);
+  }
+  Loop.add(spy);
+  pipTo(null);
+
+  /* anchors through the smooth scroller */
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href^="#"]'); if(!a) return;
+    const id=a.getAttribute('href'); if(id==='#'||id.length<2) return;
+    const t=document.querySelector(id); if(!t) return;
+    e.preventDefault();
+    if(open) setSheet(false);
+    const navH=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h'))||66;
+    const y=t.getBoundingClientRect().top + scrollY - (id==='#top'?0:navH+18);
+    Scroll.to(y);
+    history.replaceState(null,'',id);
+  });
+})();
+
+/* ═══════════════════════════════════════════════════════════
+   COUNTERS · REVEALS · SPLITS
+   ═══════════════════════════════════════════════════════════ */
+$$('.r').forEach(n=>revealIO.observe(n));
+$$('[data-split]').forEach(splitWords);
+(function(){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting) return; io.unobserve(e.target);
+    const n=e.target, to=parseFloat(n.dataset.count), sfx=n.dataset.suffix||'';
+    if(RM){ n.textContent=to+sfx; return; }
+    const t0=performance.now(), dur=1400;
+    (function s(t){ const p=Math.min(1,(t-t0)/dur), ease=1-Math.pow(1-p,3.2);
+      n.textContent=Math.round(to*ease)+sfx;
+      if(p<1) requestAnimationFrame(s); else n.textContent=to+sfx; })(t0);
+  }),{threshold:.5});
+  $$('[data-count]').forEach(n=>io.observe(n));
+})();
+
+/* grain drift */
+if(!RM){ const g=$('.grain'); let a=0;
+  Loop.add(dt=>{ a+=dt*.002; g.style.transform=
+    `translate3d(${(Math.sin(a)*14).toFixed(1)}px,${(Math.cos(a*.8)*14).toFixed(1)}px,0)`; }); }
+
+/* final measure */
+addEventListener('load',()=>{ ST.measure(); ST.run(); Scroll.sync(); });
+</script>
+</body>
+</html>
